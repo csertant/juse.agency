@@ -52,12 +52,24 @@ function getEmbedSrc(raw: string): string {
   return raw;
 }
 
-function VideoSlide({ item, alt }: { item: MediaItem; alt: string }) {
+function VideoSlide({
+  item,
+  alt,
+  isActive,
+}: {
+  item: MediaItem;
+  alt: string;
+  isActive: boolean;
+}) {
   const ref = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!isActive) {
+      el.pause();
+      return;
+    }
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -75,8 +87,11 @@ function VideoSlide({ item, alt }: { item: MediaItem; alt: string }) {
       { threshold: 0.4 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      el.pause();
+    };
+  }, [isActive]);
 
   return (
     <video
@@ -110,39 +125,71 @@ export function GalleryRoot({
 }: GalleryRootProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const activeIndexRef = useRef(0);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const scrollLockTimerRef = useRef<number | null>(null);
 
   const count = items.length;
+
+  const clearProgrammaticLock = useCallback(() => {
+    programmaticTargetRef.current = null;
+    if (scrollLockTimerRef.current !== null) {
+      window.clearTimeout(scrollLockTimerRef.current);
+      scrollLockTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (scrollLockTimerRef.current !== null) {
+        window.clearTimeout(scrollLockTimerRef.current);
+        scrollLockTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const goTo = useCallback(
     (index: number) => {
       const clamped = Math.max(0, Math.min(index, count - 1));
+      activeIndexRef.current = clamped;
       setActiveIndex(clamped);
       const track = trackRef.current;
       if (!track) return;
       const target = track.children[clamped] as HTMLElement | undefined;
-      if (target) {
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-        track.scrollTo({
-          left: target.offsetLeft,
-          behavior: reducedMotion ? "auto" : "smooth",
-        });
+      if (!target) return;
+
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetLeft = Math.min(target.offsetLeft, maxScrollLeft);
+
+      if (Math.abs(track.scrollLeft - targetLeft) < 1) {
+        clearProgrammaticLock();
+        return;
       }
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (reducedMotion) {
+        clearProgrammaticLock();
+        track.scrollTo({ left: targetLeft, behavior: "auto" });
+        return;
+      }
+
+      programmaticTargetRef.current = targetLeft;
+      if (scrollLockTimerRef.current !== null) {
+        window.clearTimeout(scrollLockTimerRef.current);
+      }
+      scrollLockTimerRef.current = window.setTimeout(
+        clearProgrammaticLock,
+        900
+      );
+      track.scrollTo({ left: targetLeft, behavior: "smooth" });
     },
-    [count]
+    [count, clearProgrammaticLock]
   );
 
-  const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
-  const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
-
-  // Preload the next image slide in the background so switching feels instant
-  useEffect(() => {
-    const nextItem = items[activeIndex + 1];
-    if (!nextItem || nextItem.kind !== "image") return;
-    const preloader = new window.Image();
-    preloader.src = nextItem.src;
-  }, [activeIndex, items]);
+  const prev = useCallback(() => goTo(activeIndexRef.current - 1), [goTo]);
+  const next = useCallback(() => goTo(activeIndexRef.current + 1), [goTo]);
 
   // Sync activeIndex when user scrolls/swipes horizontally
   useEffect(() => {
@@ -150,31 +197,77 @@ export function GalleryRoot({
     if (!track) return;
     let raf = 0;
 
+    const syncActiveFromScroll = () => {
+      const slides = Array.from(track.children) as HTMLElement[];
+      if (!slides.length) return;
+      const left = track.scrollLeft;
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      let closest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < Math.min(items.length, slides.length); i++) {
+        const slideLeft = Math.min(slides[i].offsetLeft, maxScrollLeft);
+        const dist = Math.abs(slideLeft - left);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
+      }
+      activeIndexRef.current = closest;
+      setActiveIndex((prev) => (prev === closest ? prev : closest));
+    };
+
     const handleScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const slides = Array.from(track.children) as HTMLElement[];
-        if (!slides.length) return;
-        const left = track.scrollLeft;
-        let closest = 0;
-        let minDist = Infinity;
-        for (let i = 0; i < Math.min(items.length, slides.length); i++) {
-          const dist = Math.abs(slides[i].offsetLeft - left);
-          if (dist < minDist) {
-            minDist = dist;
-            closest = i;
+        if (programmaticTargetRef.current !== null) {
+          if (Math.abs(track.scrollLeft - programmaticTargetRef.current) <= 2) {
+            clearProgrammaticLock();
           }
+          return;
         }
-        setActiveIndex(closest);
+        syncActiveFromScroll();
       });
     };
 
+    const handleScrollEnd = () => {
+      if (programmaticTargetRef.current !== null) {
+        if (Math.abs(track.scrollLeft - programmaticTargetRef.current) <= 4) {
+          clearProgrammaticLock();
+        }
+        return;
+      }
+      syncActiveFromScroll();
+    };
+
+    const handleManualInterrupt = () => {
+      clearProgrammaticLock();
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > 0) {
+        clearProgrammaticLock();
+      }
+    };
+
     track.addEventListener("scroll", handleScroll, { passive: true });
+    track.addEventListener("scrollend", handleScrollEnd, { passive: true });
+    track.addEventListener("touchstart", handleManualInterrupt, {
+      passive: true,
+    });
+    track.addEventListener("pointerdown", handleManualInterrupt, {
+      passive: true,
+    });
+    track.addEventListener("wheel", handleWheel, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      clearProgrammaticLock();
       track.removeEventListener("scroll", handleScroll);
+      track.removeEventListener("scrollend", handleScrollEnd);
+      track.removeEventListener("touchstart", handleManualInterrupt);
+      track.removeEventListener("pointerdown", handleManualInterrupt);
+      track.removeEventListener("wheel", handleWheel);
     };
-  }, [items.length]);
+  }, [items.length, clearProgrammaticLock]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
@@ -222,11 +315,13 @@ interface GalleryTrackProps {
 
 export function GalleryTrack({ className = "" }: GalleryTrackProps) {
   const { items, locale, activeIndex, trackRef } = useGallery();
+  const lastAspectRatio = items[items.length - 1]?.aspectRatio ?? 1;
 
   return (
     <div
       ref={trackRef}
-      className={`flex w-full overflow-x-auto snap-x snap-mandatory no-scrollbar h-[54dvh] md:h-[64.7dvh] ${className}`}
+      style={{ "--last-aspect": lastAspectRatio } as React.CSSProperties}
+      className={`[--gallery-h:54dvh] md:[--gallery-h:64.7dvh] flex w-full overflow-x-auto snap-x snap-mandatory no-scrollbar h-(--gallery-h) ${className}`}
     >
       {items.map((item, idx) => {
         const isActive = idx === activeIndex;
@@ -240,40 +335,47 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
             aria-roledescription="slide"
             aria-label={`${idx + 1} / ${items.length}`}
             style={{ aspectRatio: `${item.aspectRatio}` }}
-            className={`relative h-full shrink-0 snap-start bg-paper overflow-hidden max-w-[92%] md:max-w-[92%] ${
-              isActive
-                ? ""
-                : "border-t border-b border-l border-line"
-            }`}
+            className="relative h-full shrink-0 snap-start border-t border-b border-l border-line bg-paper overflow-hidden max-w-[92%]"
           >
-            {isActive ? (
-              item.kind === "video" ? (
-                <VideoSlide item={item} alt={alt} />
+            <div
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              {item.kind === "video" ? (
+                <VideoSlide item={item} alt={alt} isActive={isActive} />
               ) : item.kind === "embed" ? (
-                <iframe
-                  src={getEmbedSrc(item.src)}
-                  title={alt}
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
+                isActive ? (
+                  <iframe
+                    src={getEmbedSrc(item.src)}
+                    title={alt}
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : null
               ) : (
                 <Image
                   src={item.src}
                   alt={alt}
                   fill
                   preload={idx === 0}
+                  loading={
+                    idx === 0
+                      ? undefined
+                      : Math.abs(idx - activeIndex) <= 2
+                        ? "eager"
+                        : "lazy"
+                  }
                   unoptimized={isSvg}
                   sizes="(max-width: 768px) 92vw, 60vw"
                   placeholder={item.blurDataURL ? "blur" : "empty"}
                   blurDataURL={item.blurDataURL}
                   className="object-cover"
                 />
-              )
-            ) : (
-              // Empty 1px-bordered outline for peeking next/previous items (per Figma)
-              <div className="h-full w-full bg-paper" aria-hidden="true" />
-            )}
+              )}
+            </div>
           </div>
         );
       })}
@@ -281,7 +383,13 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
       {/* Trailing empty outline frame extending flush to the right viewport edge */}
       <div
         aria-hidden="true"
-        className="h-full min-w-[20%] flex-1 border-t border-b border-l border-line bg-paper"
+        style={{
+          minWidth:
+            items.length > 0
+              ? "calc(100% - min(92%, calc(var(--gallery-h) * var(--last-aspect))))"
+              : "100%",
+        }}
+        className="h-full flex-1 shrink-0 border-t border-b border-l border-line bg-paper"
       />
     </div>
   );
@@ -307,37 +415,35 @@ export function GalleryControls({
     <div
       className={`mt-4 pl-1 md:pl-3 flex items-center gap-7 text-base leading-none select-none ${className}`}
     >
-      {activeIndex > 0 ? (
-        <button
-          type="button"
-          onClick={prev}
-          aria-label={labels.prev}
-          className="cursor-pointer hover:underline underline-offset-4 decoration-1"
-        >
-          ←
-        </button>
-      ) : null}
+      <button
+        type="button"
+        onClick={prev}
+        aria-label={labels.prev}
+        disabled={activeIndex === 0}
+        className="cursor-pointer disabled:cursor-default enabled:hover:underline underline-offset-4 decoration-1"
+      >
+        ←
+      </button>
 
       <button
         type="button"
         onClick={() => goTo(0)}
         aria-label={labels.first}
         disabled={activeIndex === 0}
-        className="cursor-pointer disabled:cursor-default hover:underline underline-offset-4 decoration-1"
+        className="cursor-pointer disabled:cursor-default enabled:hover:underline underline-offset-4 decoration-1"
       >
         ~
       </button>
 
-      {activeIndex < count - 1 ? (
-        <button
-          type="button"
-          onClick={next}
-          aria-label={labels.next}
-          className="cursor-pointer hover:underline underline-offset-4 decoration-1"
-        >
-          →
-        </button>
-      ) : null}
+      <button
+        type="button"
+        onClick={next}
+        aria-label={labels.next}
+        disabled={activeIndex >= count - 1}
+        className="cursor-pointer disabled:cursor-default enabled:hover:underline underline-offset-4 decoration-1"
+      >
+        →
+      </button>
     </div>
   );
 }
