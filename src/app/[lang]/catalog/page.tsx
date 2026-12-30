@@ -50,12 +50,14 @@ export default async function CatalogPage({
         />
       }
     >
-      <CatalogGrid
-        items={items}
-        locale={lang}
-        units={dict.catalog.units}
-        noMatchesLabel={dict.catalog.noMatches}
-      />
+      <div className="h-full overflow-y-auto no-scrollbar md:pt-[15dvh] pb-20 pr-0 md:pr-[14vw]">
+        <CatalogGrid
+          items={items}
+          locale={lang}
+          units={dict.catalog.units}
+          noMatchesLabel={dict.catalog.noMatches}
+        />
+      </div>
     </SiteShell>
   );
 }

@@ -532,6 +532,54 @@ export const PLACEHOLDER_CATALOG: CatalogItem[] = [
     pricing: { unit: "pcs", huf: 400, eur: 1 },
     available: true,
   },
+  {
+    id: "cat-ci",
+    code: "CI",
+    slug: "studio-stand",
+    title: { en: "studio stand", fr: "pied studio", hu: "stúdióállvány" },
+    gallery: [
+      img("c-ci-1", "catalog-ci-1.svg", 900, 900, "CI studio stand", "CI pied studio", "CI stúdióállvány"),
+    ],
+    description: { en: LOREM_EN.slice(0, 1), fr: LOREM_FR.slice(0, 1), hu: LOREM_HU.slice(0, 1) },
+    attributes: [
+      attr("ca-ci-1", KEYS.year, "2026"),
+    ],
+    features: ["gear", "lighting"],
+    pricing: { unit: "day", huf: 3200, eur: 8 },
+    available: true,
+  },
+  {
+    id: "cat-cii",
+    code: "CII",
+    slug: "flash-kit",
+    title: { en: "flash kit", fr: "kit flash", hu: "vaku szett" },
+    gallery: [
+      img("c-cii-1", "catalog-cii-1.svg", 900, 900, "CII flash kit", "CII kit flash", "CII vaku szett"),
+    ],
+    description: { en: LOREM_EN.slice(0, 1), fr: LOREM_FR.slice(0, 1), hu: LOREM_HU.slice(0, 1) },
+    attributes: [
+      attr("ca-cii-1", KEYS.year, "2026"),
+    ],
+    features: ["lighting", "gear"],
+    pricing: { unit: "day", huf: 6000, eur: 15 },
+    available: true,
+  },
+  {
+    id: "cat-ciii",
+    code: "CIII",
+    slug: "silk-coat",
+    title: { en: "silk coat", fr: "manteau de soie", hu: "selyemkabát" },
+    gallery: [
+      img("c-ciii-1", "catalog-ciii-1.svg", 900, 900, "CIII silk coat", "CIII manteau de soie", "CIII selyemkabát"),
+    ],
+    description: { en: LOREM_EN.slice(0, 1), fr: LOREM_FR.slice(0, 1), hu: LOREM_HU.slice(0, 1) },
+    attributes: [
+      attr("ca-ciii-1", KEYS.year, "2025"),
+    ],
+    features: ["posh", "cool"],
+    pricing: { unit: "day", huf: 4800, eur: 12 },
+    available: true,
+  },
 ];
 
 export const PLACEHOLDER_ABOUT: AboutPage = {

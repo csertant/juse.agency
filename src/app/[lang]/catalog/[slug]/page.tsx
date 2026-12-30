@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getCatalog,
-  getCatalogItem,
-  getFeatures,
-  getSettings,
-} from "@/lib/content";
+import { getCatalog, getCatalogItem, getFeatures } from "@/lib/content";
 import { getDictionary, hasLocale, LOCALES, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 import { FilterList } from "@/components/catalog/FilterList";
@@ -54,11 +49,10 @@ export default async function CatalogItemPage({
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const [dict, features, item, settings] = await Promise.all([
+  const [dict, features, item] = await Promise.all([
     getDictionary(lang),
     getFeatures(),
     getCatalogItem(slug),
-    getSettings(),
   ]);
 
   if (!item) notFound();
@@ -66,19 +60,6 @@ export default async function CatalogItemPage({
   const title = pickLocalized(item.title, lang, item.title.en);
   const description = pickLocalized(item.description, lang, item.description.en);
   const unitLabel = dict.catalog.units[item.pricing.unit];
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://juseagency.com";
-  const itemUrl = `${siteUrl}/${lang}/catalog/${item.slug}`;
-  const subject = dict.catalog.inquirySubject
-    .replace("{code}", item.code)
-    .replace("{title}", title);
-  const body = dict.catalog.inquiryBody
-    .replace("{code}", item.code)
-    .replace("{title}", title)
-    .replace("{url}", itemUrl);
-  const mailtoHref = `mailto:${settings.email}?subject=${encodeURIComponent(
-    subject
-  )}&body=${encodeURIComponent(body)}`;
 
   return (
     <SiteShell
@@ -110,16 +91,6 @@ export default async function CatalogItemPage({
               </div>
             }
           />
-        }
-        extraAfterAttributes={
-          <div className="mt-6">
-            <a
-              href={mailtoHref}
-              className="inline-block border border-line px-3 py-1 text-sm hover:underline underline-offset-4 decoration-1"
-            >
-              {dict.catalog.inquire}
-            </a>
-          </div>
         }
         gallery={
           <GalleryRoot items={item.gallery} locale={lang} label={title}>

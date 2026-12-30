@@ -36,7 +36,7 @@ export function CurrencySwitch({ groupLabel }: CurrencySwitchProps) {
     <div
       role="group"
       aria-label={groupLabel}
-      className="flex items-center gap-2 text-sm mb-1.5"
+      className="flex items-center gap-3.5 text-sm leading-snug"
     >
       <button
         type="button"

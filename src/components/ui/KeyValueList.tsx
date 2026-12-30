@@ -5,16 +5,21 @@ interface KeyValueListProps {
   attributes: AttributeItem[];
   locale: Locale;
   extraRows?: React.ReactNode;
+  underlineHandle?: boolean;
 }
 
 export function KeyValueList({
   attributes,
   locale,
   extraRows,
+  underlineHandle = true,
 }: KeyValueListProps) {
   return (
     <div className="text-sm">
-      <p className="mb-3 link-underline inline-block" aria-hidden="true">
+      <p
+        className={`mb-3 inline-block ${underlineHandle ? "link-underline" : ""}`}
+        aria-hidden="true"
+      >
         &amp;
       </p>
       <dl className="grid grid-cols-[minmax(6.5rem,auto)_1fr] gap-x-8 gap-y-0.5">

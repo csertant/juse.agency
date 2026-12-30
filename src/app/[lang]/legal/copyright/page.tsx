@@ -37,8 +37,8 @@ export default async function CopyrightPage({
 
   return (
     <SiteShell locale={lang} hideSidebarNav hideSwitches>
-      <div className="flex min-h-[75dvh] flex-col justify-end pr-0 md:pr-12 pb-6">
-        <div className="ml-auto max-w-2xl text-right">
+      <div className="flex h-full flex-col justify-end pb-14 md:pb-0 md:fixed md:right-[2.5vw] md:bottom-[8.5dvh] md:h-auto max-w-216 md:ml-auto">
+        <div className="text-right">
           <h1 className="mb-6 text-base font-normal leading-snug">{title}</h1>
           <div className="flex flex-col gap-5 text-xs md:text-sm leading-relaxed">
             {body.map((para, i) => (

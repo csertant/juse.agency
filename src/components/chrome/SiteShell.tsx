@@ -32,9 +32,9 @@ export async function SiteShell({
   ]);
 
   return (
-    <div className="min-h-dvh w-full bg-paper text-ink">
+    <div className="relative h-dvh w-full overflow-hidden bg-paper text-ink flex flex-col md:block">
       {/* Mobile top bar */}
-      <header className="flex items-start justify-between px-4 pt-4 pb-3 md:hidden">
+      <header className="flex shrink-0 items-start justify-between px-4 pt-4 pb-3 md:hidden">
         <Brand locale={locale} label={dict.nav.home} />
         <MobileMenu
           locale={locale}
@@ -46,60 +46,51 @@ export async function SiteShell({
         />
       </header>
 
-      {/* Desktop 12-column editorial grid */}
-      <div className="grid min-h-dvh grid-cols-1 md:grid-cols-12">
-        {/* Left sidebar (cols 1-2) */}
-        <aside className="hidden md:flex md:col-span-2 flex-col justify-between px-5 pt-5 pb-14 sticky top-0 h-dvh">
-          <div>
-            <Brand locale={locale} label={dict.nav.home} />
-            {hideSidebarNav ? null : (
-              <div className="mt-12">
-                <MainNav locale={locale} labels={dict.nav} />
-              </div>
-            )}
-          </div>
-
-          {hideSwitches ? (
-            <div />
-          ) : (
-            <div className="flex flex-col gap-0.5">
-              {showCurrencySwitch ? (
-                <CurrencySwitch groupLabel={dict.switches.currencyGroup} />
-              ) : null}
-              <ThemeSwitch
-                labels={{
-                  day: dict.switches.day,
-                  night: dict.switches.night,
-                  group: dict.switches.themeGroup,
-                }}
-              />
-              <LocaleSwitch
-                currentLocale={locale}
-                groupLabel={dict.switches.languageGroup}
-              />
-            </div>
-          )}
-        </aside>
-
-        {/* Secondary right-aligned list/filter column (cols 3-4) */}
-        {secondary ? (
-          <aside className="px-4 pb-4 md:px-0 md:pr-5 md:pt-[15vh] md:col-span-2 md:text-right">
-            {secondary}
-          </aside>
-        ) : null}
-
-        {/* Main area (cols 5-12) */}
-        <main
-          className={`px-4 pb-16 md:px-0 md:pt-[15vh] ${
-            secondary ? "md:col-span-8" : "md:col-start-5 md:col-span-8"
-          }`}
-        >
-          {children}
-        </main>
+      {/* Desktop fixed left brand & navigation (never scrolls) */}
+      <div className="hidden md:block fixed left-[1.6vw] top-[2.3dvh] z-20">
+        <Brand locale={locale} label={dict.nav.home} />
       </div>
 
+      {hideSidebarNav ? null : (
+        <div className="hidden md:block fixed left-[1.6vw] top-[15.8dvh] z-20">
+          <MainNav locale={locale} labels={dict.nav} />
+        </div>
+      )}
+
+      {/* Desktop bottom-left switches aligned with gallery bottom (y ≈ 79.7dvh => bottom: 20.3dvh) */}
+      {hideSwitches ? null : (
+        <div className="hidden md:flex fixed left-[1.6vw] bottom-[20.3dvh] z-20 flex-col gap-0.5">
+          {showCurrencySwitch ? (
+            <CurrencySwitch groupLabel={dict.switches.currencyGroup} />
+          ) : null}
+          <ThemeSwitch
+            labels={{
+              day: dict.switches.day,
+              night: dict.switches.night,
+              group: dict.switches.themeGroup,
+            }}
+          />
+          <LocaleSwitch
+            currentLocale={locale}
+            groupLabel={dict.switches.languageGroup}
+          />
+        </div>
+      )}
+
+      {/* Secondary right-aligned list/filter column (internally scrollable only) */}
+      {secondary ? (
+        <aside className="shrink-0 px-4 pb-3 overflow-x-auto no-scrollbar md:overflow-x-visible md:px-0 md:pb-0 md:fixed md:right-[68.8vw] md:top-[15.8dvh] md:w-[15vw] md:max-h-[64dvh] md:overflow-y-auto md:no-scrollbar md:text-right z-20">
+          {secondary}
+        </aside>
+      ) : null}
+
+      {/* Main area — locked to viewport height on desktop (33vw..100vw) */}
+      <main className="flex-1 min-h-0 relative px-4 md:px-0 md:fixed md:left-[33vw] md:right-0 md:top-0 md:bottom-0 md:h-dvh">
+        {children}
+      </main>
+
       {/* Fixed bottom-right corner actions (© and @) */}
-      <div className="fixed bottom-4 right-5 z-30">
+      <div className="fixed bottom-[2.6dvh] right-[2.5vw] z-30">
         <CornerActions
           locale={locale}
           email={settings.email}

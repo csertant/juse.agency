@@ -39,15 +39,11 @@ function CatalogGridInner({
         );
 
   if (visible.length === 0) {
-    return (
-      <div className="pr-4 md:pr-5 pt-2 text-sm text-ink">
-        {noMatchesLabel}
-      </div>
-    );
+    return <div className="pt-2 text-sm text-ink">{noMatchesLabel}</div>;
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pr-0 md:pr-5 pb-16">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-16 gap-y-12 max-w-264">
       {visible.map((item) => {
         const title = pickLocalized(item.title, locale, item.title.en);
         const cover = item.gallery[0];
@@ -67,7 +63,7 @@ function CatalogGridInner({
                   alt={pickLocalized(cover.alt, locale, cover.alt.en)}
                   fill
                   unoptimized={isSvg}
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 22vw"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 18vw"
                   className="object-cover"
                 />
               ) : null}
@@ -92,7 +88,7 @@ export function CatalogGrid(props: CatalogGridProps) {
   return (
     <Suspense
       fallback={
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pr-0 md:pr-5 pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-16 gap-y-12 max-w-264">
           {props.items.map((item) => {
             const title = pickLocalized(item.title, props.locale, item.title.en);
             return (

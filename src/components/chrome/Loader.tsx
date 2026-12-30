@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "juse:loaded";
-const TOTAL_BARS = 80;
+const DEFAULT_BARS = 160;
 
 interface LoaderProps {
   label: string;
@@ -12,12 +12,23 @@ interface LoaderProps {
 export function Loader({ label }: LoaderProps) {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [totalBars, setTotalBars] = useState(DEFAULT_BARS);
 
   useEffect(() => {
+    const computeBars = () =>
+      Math.max(80, Math.floor(window.innerWidth / 8.5));
+    const rafBars = requestAnimationFrame(() => setTotalBars(computeBars()));
+    const onResize = () => setTotalBars(computeBars());
+    window.addEventListener("resize", onResize, { passive: true });
+
     try {
       if (sessionStorage.getItem(STORAGE_KEY) === "1") {
         const raf = requestAnimationFrame(() => setVisible(false));
-        return () => cancelAnimationFrame(raf);
+        return () => {
+          cancelAnimationFrame(rafBars);
+          cancelAnimationFrame(raf);
+          window.removeEventListener("resize", onResize);
+        };
       }
     } catch {
       // sessionStorage might be disabled
@@ -38,7 +49,11 @@ export function Loader({ label }: LoaderProps) {
         setProgress(100);
         setVisible(false);
       });
-      return () => cancelAnimationFrame(raf);
+      return () => {
+        cancelAnimationFrame(rafBars);
+        cancelAnimationFrame(raf);
+        window.removeEventListener("resize", onResize);
+      };
     }
 
     let cancelled = false;
@@ -89,7 +104,10 @@ export function Loader({ label }: LoaderProps) {
 
       setProgress((prev) => Math.max(prev, target));
 
-      if ((fontsReady && mediaReady && elapsed >= minDuration) || elapsed >= maxDuration) {
+      if (
+        (fontsReady && mediaReady && elapsed >= minDuration) ||
+        elapsed >= maxDuration
+      ) {
         finish();
         return;
       }
@@ -100,17 +118,19 @@ export function Loader({ label }: LoaderProps) {
 
     return () => {
       cancelled = true;
+      cancelAnimationFrame(rafBars);
       cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   if (!visible) return null;
 
-  const filled = Math.round((progress / 100) * TOTAL_BARS);
-  const remaining = Math.max(0, TOTAL_BARS - filled - 1);
+  const filled = Math.round((progress / 100) * totalBars);
+  const remaining = Math.max(0, totalBars - filled - 1);
   const bar =
     progress >= 100
-      ? "/".repeat(TOTAL_BARS)
+      ? "/".repeat(totalBars)
       : `${"/".repeat(filled)}|${"\\".repeat(remaining)}`;
 
   return (
@@ -121,12 +141,12 @@ export function Loader({ label }: LoaderProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}
-      className="fixed inset-0 z-100 flex flex-col justify-center bg-paper text-ink px-2 select-none"
+      className="fixed inset-0 z-100 flex flex-col justify-center bg-paper text-ink select-none overflow-hidden"
     >
-      <div className="overflow-hidden whitespace-nowrap font-sans text-sm leading-none tracking-tight">
+      <div className="w-full overflow-hidden whitespace-nowrap font-sans text-sm leading-none tracking-tight">
         {bar}
       </div>
-      <div className="mt-1 flex items-center justify-between text-sm leading-none tabular-nums">
+      <div className="mt-1 flex items-center justify-between px-1 text-sm leading-none tabular-nums">
         <span>{progress}</span>
         <span>%</span>
       </div>

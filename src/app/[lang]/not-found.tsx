@@ -8,13 +8,10 @@ export default async function NotFound() {
 
   return (
     <SiteShell locale={locale}>
-      <div className="flex min-h-[50dvh] flex-col justify-center gap-4">
+      <div className="flex h-full flex-col justify-center gap-4">
         <h1 className="text-base font-normal">{dict.errors.notFoundTitle}</h1>
         <p className="text-sm">{dict.errors.notFoundBody}</p>
-        <Link
-          href={`/${locale}`}
-          className="w-fit border border-line px-3 py-1 text-sm hover:underline underline-offset-4 decoration-1"
-        >
+        <Link href={`/${locale}`} className="w-fit text-sm link-underline">
           {dict.errors.backHome}
         </Link>
       </div>

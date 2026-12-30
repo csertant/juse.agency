@@ -20,7 +20,7 @@ export default function ErrorBoundary({
       <button
         type="button"
         onClick={reset}
-        className="cursor-pointer border border-line px-3 py-1 text-sm hover:underline underline-offset-4 decoration-1"
+        className="cursor-pointer text-sm link-underline"
       >
         try again
       </button>

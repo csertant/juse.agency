@@ -46,10 +46,8 @@ export function MobileMenu({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -61,7 +59,7 @@ export function MobileMenu({
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-label={navLabels.menu}
-        className="md:hidden cursor-pointer border border-line px-2 py-1 text-sm leading-none bg-paper text-ink"
+        className="md:hidden cursor-pointer px-1 py-1 text-base leading-none bg-paper text-ink hover:underline underline-offset-4 decoration-1"
       >
         =
       </button>
@@ -83,7 +81,7 @@ export function MobileMenu({
               type="button"
               onClick={() => setOpen(false)}
               aria-label={navLabels.close}
-              className="cursor-pointer border border-line px-2 py-1 text-sm leading-none"
+              className="cursor-pointer px-1 py-1 text-base leading-none hover:underline underline-offset-4 decoration-1"
             >
               ×
             </button>
@@ -97,8 +95,8 @@ export function MobileMenu({
             />
           </div>
 
-          <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
-            <div className="flex flex-col gap-1">
+          <div className="flex items-end justify-between gap-4 pt-4">
+            <div className="flex flex-col gap-0.5">
               {showCurrencySwitch ? (
                 <CurrencySwitch groupLabel={switchLabels.currencyGroup} />
               ) : null}

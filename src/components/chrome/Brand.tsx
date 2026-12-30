@@ -14,7 +14,7 @@ export function Brand({ locale, label, onClick }: BrandProps) {
       aria-label={label}
       translate="no"
       onClick={onClick}
-      className="font-brand inline-block leading-[0.88] tracking-tight text-[1.65rem] md:text-[1.85rem] text-ink select-none"
+      className="font-brand inline-block leading-[0.88] tracking-tight text-[2rem] md:text-[clamp(2.1rem,2.6vw,2.75rem)] text-ink select-none"
     >
       <span className="block">juse</span>
       <span className="block">.agency</span>

@@ -25,24 +25,26 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <SiteShell locale={lang}>
-      <GalleryRoot items={project.gallery} locale={lang} label={title}>
-        <GalleryTrack />
-        <GalleryControls
-          labels={{
-            prev: dict.actions.prevMedia,
-            first: dict.actions.firstMedia,
-            next: dict.actions.nextMedia,
-          }}
-        />
-        <GalleryTitle>
-          <Link
-            href={`/${lang}/work/${project.slug}`}
-            className="hover:underline underline-offset-4 decoration-1"
-          >
-            {title}
-          </Link>
-        </GalleryTitle>
-      </GalleryRoot>
+      <div className="h-full overflow-hidden md:pt-[15dvh]">
+        <GalleryRoot items={project.gallery} locale={lang} label={title}>
+          <GalleryTrack />
+          <GalleryControls
+            labels={{
+              prev: dict.actions.prevMedia,
+              first: dict.actions.firstMedia,
+              next: dict.actions.nextMedia,
+            }}
+          />
+          <GalleryTitle>
+            <Link
+              href={`/${lang}/work/${project.slug}`}
+              className="hover:underline underline-offset-4 decoration-1"
+            >
+              {title}
+            </Link>
+          </GalleryTitle>
+        </GalleryRoot>
+      </div>
     </SiteShell>
   );
 }

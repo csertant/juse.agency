@@ -15,7 +15,7 @@ export function ProjectList({
 }: ProjectListProps) {
   return (
     <nav aria-label="Projects">
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+      <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
         {projects.map((project) => {
           const isActive = project.slug === activeSlug;
           const title = pickLocalized(project.title, locale, project.title.en);

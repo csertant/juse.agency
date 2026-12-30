@@ -66,7 +66,7 @@ function VideoSlide({ item, alt }: { item: MediaItem; alt: string }) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            el.play().catch(() => { });
+            el.play().catch(() => {});
           } else {
             el.pause();
           }
@@ -144,7 +144,7 @@ export function GalleryRoot({
     preloader.src = nextItem.src;
   }, [activeIndex, items]);
 
-  // Sync activeIndex when user scrolls/swipes manually
+  // Sync activeIndex when user scrolls/swipes horizontally
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -158,7 +158,7 @@ export function GalleryRoot({
         const left = track.scrollLeft;
         let closest = 0;
         let minDist = Infinity;
-        for (let i = 0; i < slides.length; i++) {
+        for (let i = 0; i < Math.min(items.length, slides.length); i++) {
           const dist = Math.abs(slides[i].offsetLeft - left);
           if (dist < minDist) {
             minDist = dist;
@@ -174,7 +174,7 @@ export function GalleryRoot({
       cancelAnimationFrame(raf);
       track.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [items.length]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
@@ -226,7 +226,7 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
   return (
     <div
       ref={trackRef}
-      className={`flex w-full overflow-x-auto snap-x snap-mandatory no-scrollbar border-t border-b border-line h-(--gallery-h,clamp(250px,62dvh,640px)) ${className}`}
+      className={`flex w-full overflow-x-auto snap-x snap-mandatory no-scrollbar h-[54dvh] md:h-[64.7dvh] ${className}`}
     >
       {items.map((item, idx) => {
         const isActive = idx === activeIndex;
@@ -240,8 +240,11 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
             aria-roledescription="slide"
             aria-label={`${idx + 1} / ${items.length}`}
             style={{ aspectRatio: `${item.aspectRatio}` }}
-            className={`relative h-full shrink-0 snap-start border-r border-line bg-paper overflow-hidden ${idx === 0 ? "border-l" : ""
-              } max-w-[92%] md:max-w-[72%]`}
+            className={`relative h-full shrink-0 snap-start bg-paper overflow-hidden max-w-[92%] md:max-w-[92%] ${
+              isActive
+                ? ""
+                : "border-t border-b border-l border-line"
+            }`}
           >
             {isActive ? (
               item.kind === "video" ? (
@@ -259,26 +262,26 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
                   src={item.src}
                   alt={alt}
                   fill
-                  priority={idx === 0}
+                  preload={idx === 0}
                   unoptimized={isSvg}
-                  sizes="(max-width: 768px) 92vw, 55vw"
+                  sizes="(max-width: 768px) 92vw, 60vw"
                   placeholder={item.blurDataURL ? "blur" : "empty"}
                   blurDataURL={item.blurDataURL}
                   className="object-cover"
                 />
               )
             ) : (
-              // Empty 1px-bordered outline for peeking next/previous items (per design decision)
+              // Empty 1px-bordered outline for peeking next/previous items (per Figma)
               <div className="h-full w-full bg-paper" aria-hidden="true" />
             )}
           </div>
         );
       })}
 
-      {/* Trailing empty outline frame matching Figma when there are few slides */}
+      {/* Trailing empty outline frame extending flush to the right viewport edge */}
       <div
         aria-hidden="true"
-        className="h-full min-w-[20%] flex-1 border-r border-line bg-paper"
+        className="h-full min-w-[20%] flex-1 border-t border-b border-l border-line bg-paper"
       />
     </div>
   );
@@ -302,7 +305,7 @@ export function GalleryControls({
 
   return (
     <div
-      className={`mt-4 flex items-center gap-6 text-base leading-none select-none ${className}`}
+      className={`mt-4 pl-1 md:pl-3 flex items-center gap-7 text-base leading-none select-none ${className}`}
     >
       {activeIndex > 0 ? (
         <button
@@ -345,5 +348,9 @@ interface GalleryTitleProps {
 }
 
 export function GalleryTitle({ children, className = "" }: GalleryTitleProps) {
-  return <div className={`mt-3 text-base leading-snug ${className}`}>{children}</div>;
+  return (
+    <div className={`mt-3 pl-1 md:pl-3 text-base leading-snug ${className}`}>
+      {children}
+    </div>
+  );
 }
