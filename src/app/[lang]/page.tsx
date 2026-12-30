@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFeaturedProject } from "@/lib/content";
-import { getDictionary, hasLocale, pickLocalized } from "@/lib/i18n";
+import { getCurrentLocale, getDictionary, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 import {
   GalleryControls,
@@ -10,9 +10,8 @@ import {
   GalleryTrack,
 } from "@/components/editorial/Gallery";
 
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default async function HomePage() {
+  const lang = await getCurrentLocale();
 
   const [dict, project] = await Promise.all([
     getDictionary(lang),

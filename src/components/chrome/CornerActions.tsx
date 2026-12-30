@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import type { Locale } from "@/lib/i18n-shared";
 
 interface CornerActionsProps {
@@ -15,12 +15,32 @@ interface CornerActionsProps {
   };
 }
 
-export function CornerActions({ locale, email, labels }: CornerActionsProps) {
+function CopyrightLink({
+  href,
+  label,
+}: {
+  href: string;
+  label: string;
+}) {
   const pathname = usePathname() || "";
+  const isActive = pathname === href;
+
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      aria-current={isActive ? "page" : undefined}
+      className="inline-flex items-center justify-center hover:underline underline-offset-4 decoration-1"
+    >
+      ©
+    </Link>
+  );
+}
+
+export function CornerActions({ locale, email, labels }: CornerActionsProps) {
   const [copied, setCopied] = useState(false);
 
   const copyrightHref = `/${locale}/legal/copyright`;
-  const isCopyrightActive = pathname === copyrightHref;
 
   async function handleCopyEmail() {
     try {
@@ -47,14 +67,19 @@ export function CornerActions({ locale, email, labels }: CornerActionsProps) {
       >
         {copied ? labels.copied : ""}
       </span>
-      <Link
-        href={copyrightHref}
-        aria-label={labels.copyright}
-        aria-current={isCopyrightActive ? "page" : undefined}
-        className="inline-flex items-center justify-center hover:underline underline-offset-4 decoration-1"
+      <Suspense
+        fallback={
+          <Link
+            href={copyrightHref}
+            aria-label={labels.copyright}
+            className="inline-flex items-center justify-center hover:underline underline-offset-4 decoration-1"
+          >
+            ©
+          </Link>
+        }
       >
-        ©
-      </Link>
+        <CopyrightLink href={copyrightHref} label={labels.copyright} />
+      </Suspense>
       <button
         type="button"
         onClick={handleCopyEmail}

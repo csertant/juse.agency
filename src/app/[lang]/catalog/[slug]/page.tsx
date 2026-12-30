@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getCatalog, getCatalogItem, getFeatures } from "@/lib/content";
-import { getDictionary, hasLocale, LOCALES, pickLocalized } from "@/lib/i18n";
+import {
+  getCurrentLocale,
+  getDictionary,
+  hasLocale,
+  LOCALES,
+  pickLocalized,
+  type Locale,
+} from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 import { FilterList } from "@/components/catalog/FilterList";
 import {
@@ -11,8 +19,10 @@ import {
   GalleryTrack,
 } from "@/components/editorial/Gallery";
 import { DetailsSheet } from "@/components/editorial/DetailsSheet";
+import { EditorialGalleryFallback } from "@/components/editorial/EditorialGalleryFallback";
 import { KeyValueList } from "@/components/ui/KeyValueList";
 import { Price } from "@/components/ui/Price";
+import type { PriceUnit } from "@/lib/content/types";
 
 export async function generateStaticParams() {
   const items = await getCatalog();
@@ -24,6 +34,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/catalog/[slug]">): Promise<Metadata> {
+  "use cache";
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
   const item = await getCatalogItem(slug);
@@ -43,69 +54,99 @@ export async function generateMetadata({
   };
 }
 
+async function CatalogItemContent({
+  params,
+  locale,
+  rentLabel,
+  units,
+  openDetailsLabel,
+  controlLabels,
+}: {
+  params: PageProps<"/[lang]/catalog/[slug]">["params"];
+  locale: Locale;
+  rentLabel: string;
+  units: Record<PriceUnit, string>;
+  openDetailsLabel: string;
+  controlLabels: {
+    prev: string;
+    first: string;
+    next: string;
+  };
+}) {
+  const { slug } = await params;
+  const item = await getCatalogItem(slug);
+  if (!item) notFound();
+
+  const title = pickLocalized(item.title, locale, item.title.en);
+  const description = pickLocalized(item.description, locale, item.description.en);
+  const unitLabel = units[item.pricing.unit];
+
+  return (
+    <DetailsSheet
+      title={title}
+      description={description}
+      openDetailsLabel={openDetailsLabel}
+      attributes={
+        <KeyValueList
+          attributes={item.attributes}
+          locale={locale}
+          extraRows={
+            <div className="contents">
+              <dt className="text-ink">{rentLabel}</dt>
+              <dd className="text-ink">
+                <Price pricing={item.pricing} unitLabel={unitLabel} />
+              </dd>
+            </div>
+          }
+        />
+      }
+      gallery={
+        <GalleryRoot items={item.gallery} locale={locale} label={title}>
+          <GalleryTrack />
+          <GalleryControls labels={controlLabels} />
+          <GalleryTitle>{title}</GalleryTitle>
+        </GalleryRoot>
+      }
+    />
+  );
+}
+
 export default async function CatalogItemPage({
   params,
 }: PageProps<"/[lang]/catalog/[slug]">) {
-  const { lang, slug } = await params;
-  if (!hasLocale(lang)) notFound();
-
-  const [dict, features, item] = await Promise.all([
-    getDictionary(lang),
+  const locale = await getCurrentLocale();
+  const [dict, features] = await Promise.all([
+    getDictionary(locale),
     getFeatures(),
-    getCatalogItem(slug),
   ]);
-
-  if (!item) notFound();
-
-  const title = pickLocalized(item.title, lang, item.title.en);
-  const description = pickLocalized(item.description, lang, item.description.en);
-  const unitLabel = dict.catalog.units[item.pricing.unit];
 
   return (
     <SiteShell
-      locale={lang}
+      locale={locale}
       showCurrencySwitch
       secondary={
         <FilterList
           features={features}
-          locale={lang}
+          locale={locale}
           ariaLabel={dict.catalog.filters}
           mode="link"
         />
       }
     >
-      <DetailsSheet
-        title={title}
-        description={description}
-        openDetailsLabel={dict.actions.openDetails}
-        attributes={
-          <KeyValueList
-            attributes={item.attributes}
-            locale={lang}
-            extraRows={
-              <div className="contents">
-                <dt className="text-ink">{dict.catalog.rent}</dt>
-                <dd className="text-ink">
-                  <Price pricing={item.pricing} unitLabel={unitLabel} />
-                </dd>
-              </div>
-            }
-          />
-        }
-        gallery={
-          <GalleryRoot items={item.gallery} locale={lang} label={title}>
-            <GalleryTrack />
-            <GalleryControls
-              labels={{
-                prev: dict.actions.prevMedia,
-                first: dict.actions.firstMedia,
-                next: dict.actions.nextMedia,
-              }}
-            />
-            <GalleryTitle>{title}</GalleryTitle>
-          </GalleryRoot>
-        }
-      />
+      <Suspense fallback={<EditorialGalleryFallback />}>
+        <CatalogItemContent
+          params={params}
+          locale={locale}
+          rentLabel={dict.catalog.rent}
+          units={dict.catalog.units}
+          openDetailsLabel={dict.actions.openDetails}
+          controlLabels={{
+            prev: dict.actions.prevMedia,
+            first: dict.actions.firstMedia,
+            next: dict.actions.nextMedia,
+          }}
+        />
+      </Suspense>
     </SiteShell>
   );
 }

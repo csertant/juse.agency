@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getCopyright } from "@/lib/content";
-import { hasLocale, pickLocalized } from "@/lib/i18n";
+import { getCurrentLocale, hasLocale, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 
 export async function generateMetadata({
@@ -25,11 +24,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function CopyrightPage({
-  params,
-}: PageProps<"/[lang]/legal/copyright">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default async function CopyrightPage() {
+  const lang = await getCurrentLocale();
 
   const copyright = await getCopyright();
   const title = pickLocalized(copyright.title, lang, copyright.title.en);

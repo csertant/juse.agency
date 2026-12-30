@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/content";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 
 export async function generateMetadata({
@@ -24,11 +23,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function ContactPage({
-  params,
-}: PageProps<"/[lang]/contact">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default async function ContactPage() {
+  const lang = await getCurrentLocale();
 
   const [dict, settings] = await Promise.all([
     getDictionary(lang),

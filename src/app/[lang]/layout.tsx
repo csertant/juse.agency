@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { DotGothic16, Tiny5 } from "next/font/google";
-import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, LOCALES } from "@/lib/i18n";
+import { getCurrentLocale, getDictionary, hasLocale, LOCALES } from "@/lib/i18n";
 import { ThemeScript } from "@/components/chrome/ThemeScript";
 import { Loader } from "@/components/chrome/Loader";
 import "../globals.css";
@@ -52,10 +51,8 @@ export async function generateMetadata({
 
 export default async function LangLayout({
   children,
-  params,
 }: LayoutProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+  const lang = await getCurrentLocale();
   const dict = await getDictionary(lang);
 
   return (
@@ -67,7 +64,7 @@ export default async function LangLayout({
       className={`${dotGothic.variable} ${tiny5.variable}`}
     >
       <head>
-        <ThemeScript />
+        <ThemeScript lang={lang} />
       </head>
       <body className="min-h-dvh bg-paper text-ink font-sans">
         <Loader label={dict.actions.loading} />

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { getAbout, getSettings } from "@/lib/content";
-import { getDictionary, hasLocale, pickLocalized } from "@/lib/i18n";
+import { getCurrentLocale, getDictionary, hasLocale, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 
 export async function generateMetadata({
@@ -25,11 +24,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function AboutPage({
-  params,
-}: PageProps<"/[lang]/about">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default async function AboutPage() {
+  const lang = await getCurrentLocale();
 
   const [dict, about, settings] = await Promise.all([
     getDictionary(lang),

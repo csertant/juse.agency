@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getCatalog, getFeatures } from "@/lib/content";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 import { FilterList } from "@/components/catalog/FilterList";
 import { CatalogGrid } from "@/components/catalog/CatalogGrid";
@@ -26,11 +25,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function CatalogPage({
-  params,
-}: PageProps<"/[lang]/catalog">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default async function CatalogPage() {
+  const lang = await getCurrentLocale();
 
   const [dict, features, items] = await Promise.all([
     getDictionary(lang),

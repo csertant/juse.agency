@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getProject, getProjects } from "@/lib/content";
-import { getDictionary, hasLocale, LOCALES, pickLocalized } from "@/lib/i18n";
+import {
+  getCurrentLocale,
+  getDictionary,
+  hasLocale,
+  LOCALES,
+  pickLocalized,
+  type Locale,
+} from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
 import {
   GalleryControls,
@@ -11,6 +19,7 @@ import {
 } from "@/components/editorial/Gallery";
 import { ProjectList } from "@/components/editorial/ProjectList";
 import { DetailsSheet } from "@/components/editorial/DetailsSheet";
+import { EditorialGalleryFallback } from "@/components/editorial/EditorialGalleryFallback";
 import { KeyValueList } from "@/components/ui/KeyValueList";
 
 export async function generateStaticParams() {
@@ -23,6 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
+  "use cache";
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
   const project = await getProject(slug);
@@ -44,55 +54,77 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkProjectPage({
+async function WorkProjectContent({
   params,
-}: PageProps<"/[lang]/work/[slug]">) {
-  const { lang, slug } = await params;
-  if (!hasLocale(lang)) notFound();
-
-  const [dict, projects, project] = await Promise.all([
-    getDictionary(lang),
-    getProjects(),
-    getProject(slug),
-  ]);
-
+  locale,
+  openDetailsLabel,
+  controlLabels,
+}: {
+  params: PageProps<"/[lang]/work/[slug]">["params"];
+  locale: Locale;
+  openDetailsLabel: string;
+  controlLabels: {
+    prev: string;
+    first: string;
+    next: string;
+  };
+}) {
+  const { slug } = await params;
+  const project = await getProject(slug);
   if (!project) notFound();
 
-  const title = pickLocalized(project.title, lang, project.title.en);
+  const title = pickLocalized(project.title, locale, project.title.en);
   const description = pickLocalized(
     project.description,
-    lang,
+    locale,
     project.description.en
   );
 
   return (
-    <SiteShell
-      locale={lang}
-      secondary={
-        <ProjectList projects={projects} activeSlug={slug} locale={lang} />
+    <DetailsSheet
+      title={title}
+      description={description}
+      openDetailsLabel={openDetailsLabel}
+      attributes={
+        <KeyValueList attributes={project.attributes} locale={locale} />
       }
+      gallery={
+        <GalleryRoot items={project.gallery} locale={locale} label={title}>
+          <GalleryTrack />
+          <GalleryControls labels={controlLabels} />
+          <GalleryTitle>{title}</GalleryTitle>
+        </GalleryRoot>
+      }
+    />
+  );
+}
+
+export default async function WorkProjectPage({
+  params,
+}: PageProps<"/[lang]/work/[slug]">) {
+  const locale = await getCurrentLocale();
+  const [dict, projects] = await Promise.all([
+    getDictionary(locale),
+    getProjects(),
+  ]);
+
+  return (
+    <SiteShell
+      locale={locale}
+      secondary={<ProjectList projects={projects} locale={locale} />}
     >
-      <DetailsSheet
-        title={title}
-        description={description}
-        openDetailsLabel={dict.actions.openDetails}
-        attributes={
-          <KeyValueList attributes={project.attributes} locale={lang} />
-        }
-        gallery={
-          <GalleryRoot items={project.gallery} locale={lang} label={title}>
-            <GalleryTrack />
-            <GalleryControls
-              labels={{
-                prev: dict.actions.prevMedia,
-                first: dict.actions.firstMedia,
-                next: dict.actions.nextMedia,
-              }}
-            />
-            <GalleryTitle>{title}</GalleryTitle>
-          </GalleryRoot>
-        }
-      />
+      <Suspense fallback={<EditorialGalleryFallback />}>
+        <WorkProjectContent
+          params={params}
+          locale={locale}
+          openDetailsLabel={dict.actions.openDetails}
+          controlLabels={{
+            prev: dict.actions.prevMedia,
+            first: dict.actions.firstMedia,
+            next: dict.actions.nextMedia,
+          }}
+        />
+      </Suspense>
     </SiteShell>
   );
 }
