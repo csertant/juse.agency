@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n";
-import { getSettings } from "@/lib/content";
+import { getFeaturedProject, getSettings } from "@/lib/content";
 import { Brand } from "./Brand";
 import { MainNav } from "./MainNav";
 import { ThemeSwitch } from "./ThemeSwitch";
@@ -26,10 +26,15 @@ export async function SiteShell({
   hideSwitches = false,
   children,
 }: SiteShellProps) {
-  const [dict, settings] = await Promise.all([
+  const [dict, settings, featuredProject] = await Promise.all([
     getDictionary(locale),
     getSettings(),
+    getFeaturedProject(),
   ]);
+
+  const workHref = featuredProject
+    ? `/${locale}/work/${featuredProject.slug}`
+    : `/${locale}/work`;
 
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-paper text-ink flex flex-col md:block">
@@ -38,6 +43,7 @@ export async function SiteShell({
         <Brand locale={locale} label={dict.nav.home} />
         <MobileMenu
           locale={locale}
+          workHref={workHref}
           showCurrencySwitch={showCurrencySwitch}
           navLabels={dict.nav}
           switchLabels={dict.switches}
@@ -53,7 +59,7 @@ export async function SiteShell({
 
       {hideSidebarNav ? null : (
         <div className="hidden md:block fixed left-[1.6vw] top-[15.8dvh] z-20">
-          <MainNav locale={locale} labels={dict.nav} />
+          <MainNav locale={locale} workHref={workHref} labels={dict.nav} />
         </div>
       )}
 

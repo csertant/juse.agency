@@ -81,10 +81,10 @@ export function DetailsSheet({
 
         {/* Details body covering the stationary gallery */}
         <div className="min-h-[85dvh] px-1 pb-[20.3dvh] md:pl-4 md:pr-6 grid grid-cols-1 md:grid-cols-8 gap-y-10 md:gap-x-8">
-          <div className="md:col-span-4 flex flex-col justify-between">
-            <h1 className="text-base font-normal leading-snug">{title}</h1>
-            <div className="mt-16 md:mt-auto md:sticky md:bottom-[20.3dvh]">
-              {attributes}
+          <div className="md:col-span-4 flex flex-col">
+            <h1 className="shrink-0 text-base font-normal leading-snug">{title}</h1>
+            <div className="mt-16 md:mt-6 flex-1 flex flex-col justify-end">
+              <div className="md:sticky md:bottom-[20.3dvh]">{attributes}</div>
             </div>
           </div>
 

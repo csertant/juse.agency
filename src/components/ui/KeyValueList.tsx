@@ -12,7 +12,7 @@ export function KeyValueList({
   attributes,
   locale,
   extraRows,
-  underlineHandle = true,
+  underlineHandle = false,
 }: KeyValueListProps) {
   return (
     <div className="text-sm">

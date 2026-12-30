@@ -10,6 +10,7 @@ import { CurrencySwitch } from "./CurrencySwitch";
 
 interface MobileMenuProps {
   locale: Locale;
+  workHref?: string;
   showCurrencySwitch?: boolean;
   navLabels: {
     work: string;
@@ -33,6 +34,7 @@ interface MobileMenuProps {
 
 export function MobileMenu({
   locale,
+  workHref,
   showCurrencySwitch,
   navLabels,
   switchLabels,
@@ -90,6 +92,7 @@ export function MobileMenu({
           <div className="my-auto">
             <MainNav
               locale={locale}
+              workHref={workHref}
               labels={navLabels}
               onNavigate={() => setOpen(false)}
             />

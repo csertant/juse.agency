@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/i18n-shared";
 
 interface MainNavProps {
   locale: Locale;
+  workHref?: string;
   labels: {
     work: string;
     catalog: string;
@@ -18,14 +19,24 @@ interface MainNavProps {
 
 const ITEMS = ["work", "catalog", "contact", "about"] as const;
 
-function MainNavInner({ locale, labels, onNavigate }: MainNavProps) {
+function resolveHref(
+  locale: Locale,
+  item: (typeof ITEMS)[number],
+  workHref?: string
+) {
+  return item === "work" && workHref ? workHref : `/${locale}/${item}`;
+}
+
+function MainNavInner({ locale, workHref, labels, onNavigate }: MainNavProps) {
   const pathname = usePathname() || "";
 
   return (
     <ul className="flex flex-col gap-0.5 text-sm leading-snug">
       {ITEMS.map((item) => {
-        const href = `/${locale}/${item}`;
-        const isActive = pathname === href || pathname.startsWith(`${href}/`);
+        const matchPrefix = `/${locale}/${item}`;
+        const href = resolveHref(locale, item, workHref);
+        const isActive =
+          pathname === matchPrefix || pathname.startsWith(`${matchPrefix}/`);
         return (
           <li key={item}>
             <Link
@@ -43,7 +54,12 @@ function MainNavInner({ locale, labels, onNavigate }: MainNavProps) {
   );
 }
 
-export function MainNav({ locale, labels, onNavigate }: MainNavProps) {
+export function MainNav({
+  locale,
+  workHref,
+  labels,
+  onNavigate,
+}: MainNavProps) {
   return (
     <nav aria-label="Primary">
       <Suspense
@@ -52,7 +68,7 @@ export function MainNav({ locale, labels, onNavigate }: MainNavProps) {
             {ITEMS.map((item) => (
               <li key={item}>
                 <Link
-                  href={`/${locale}/${item}`}
+                  href={resolveHref(locale, item, workHref)}
                   onClick={onNavigate}
                   className="hover:underline underline-offset-4 decoration-1"
                 >
@@ -63,7 +79,12 @@ export function MainNav({ locale, labels, onNavigate }: MainNavProps) {
           </ul>
         }
       >
-        <MainNavInner locale={locale} labels={labels} onNavigate={onNavigate} />
+        <MainNavInner
+          locale={locale}
+          workHref={workHref}
+          labels={labels}
+          onNavigate={onNavigate}
+        />
       </Suspense>
     </nav>
   );
