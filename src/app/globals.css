@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+@theme {
+  --font-sans: var(--font-dotgothic), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-brand: var(--font-tiny5), var(--font-dotgothic), ui-monospace, monospace;
+
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-line: #000000;
+
+  --radius-*: initial;
+
+  /* Crisp 4-step scale snapped for DotGothic16 (16px pixel design grid) */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.45;
+  --text-display: 2rem;
+  --text-display--line-height: 1.25;
+}
+
+[data-theme="night"] {
+  --color-paper: #000000;
+  --color-ink: #ffffff;
+  --color-line: #ffffff;
+  color-scheme: dark;
+}
+
+html[data-theme="day"] {
+  color-scheme: light;
+}
+
+/* Currency visibility driven purely by root attribute (zero hydration mismatch) */
+html[data-currency="eur"] [data-cur="huf"] {
+  display: none;
+}
+html[data-currency="huf"] [data-cur="eur"] {
+  display: none;
+}
+
+/* Hide loader immediately before paint on repeat visits in the same session */
+html[data-loader-seen="1"] [data-loader-overlay] {
+  display: none;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: none;
+    overflow-x: clip;
+    touch-action: manipulation;
+  }
+
+  a[aria-current="page"],
+  button[aria-pressed="true"],
+  a[aria-pressed="true"] {
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-line);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom hairline underline matching pixel aesthetic */
+.link-underline {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Hide native scrollbar for horizontal gallery track while preserving scroll/swipe */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

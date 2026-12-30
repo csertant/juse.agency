@@ -1,0 +1,63 @@
+{
+  "site": {
+    "description": "juse.agency — agence créative."
+  },
+  "nav": {
+    "work": "projets",
+    "catalog": "catalogue",
+    "contact": "contact",
+    "about": "à propos",
+    "menu": "menu",
+    "close": "fermer",
+    "home": "juse.agency accueil"
+  },
+  "switches": {
+    "day": "jour",
+    "night": "nuit",
+    "themeGroup": "thème de couleur",
+    "currencyGroup": "devise",
+    "languageGroup": "langue"
+  },
+  "actions": {
+    "copyEmail": "copier l'adresse e-mail",
+    "copied": "copié",
+    "copyright": "copyright",
+    "loading": "chargement",
+    "openDetails": "afficher les détails",
+    "prevMedia": "média précédent",
+    "nextMedia": "média suivant",
+    "firstMedia": "revenir au premier média"
+  },
+  "catalog": {
+    "filters": "filtres",
+    "clearFilters": "tout",
+    "noMatches": "aucun article ne correspond aux filtres sélectionnés.",
+    "rent": "location",
+    "inquire": "demander par e-mail",
+    "inquirySubject": "Demande : {code} — {title}",
+    "inquiryBody": "Bonjour juse.agency,\n\nJe souhaite louer {code} ({title}).\nLien : {url}\n\nDates souhaitées :\nQuantité :\nNotes :\n",
+    "units": {
+      "h": "h",
+      "day": "jour",
+      "pcs": "pcs"
+    }
+  },
+  "about": {
+    "designedBy": "conçu et\ndéveloppé par"
+  },
+  "contact": {
+    "instagramLabel": "Instagram",
+    "emailLabel": "E-mail"
+  },
+  "copyright": {
+    "title": "copyright"
+  },
+  "errors": {
+    "notFoundTitle": "page introuvable",
+    "notFoundBody": "la page demandée est introuvable.",
+    "backHome": "retour à l'accueil",
+    "errorTitle": "une erreur est survenue",
+    "errorBody": "une erreur inattendue s'est produite.",
+    "retry": "réessayer"
+  }
+}

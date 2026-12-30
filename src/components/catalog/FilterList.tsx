@@ -1,0 +1,100 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import type { Feature } from "@/lib/content/types";
+import { pickLocalized, type Locale } from "@/lib/i18n-shared";
+
+interface FilterListProps {
+  features: Feature[];
+  locale: Locale;
+  ariaLabel: string;
+  mode?: "toggle" | "link";
+}
+
+function parseSelected(raw: string | null): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function FilterListInner({
+  features,
+  locale,
+  ariaLabel,
+  mode = "toggle",
+}: FilterListProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selected = parseSelected(searchParams.get("f"));
+
+  const buildHref = (slug: string) => {
+    const set = new Set(selected);
+    if (set.has(slug)) set.delete(slug);
+    else set.add(slug);
+    const next = Array.from(set);
+    return next.length > 0
+      ? `/${locale}/catalog?f=${encodeURIComponent(next.join(","))}`
+      : `/${locale}/catalog`;
+  };
+
+  const toggle = (slug: string) => {
+    router.replace(buildHref(slug), { scroll: false });
+  };
+
+  return (
+    <nav aria-label={ariaLabel}>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+        {features.map((feature) => {
+          const isActive = selected.includes(feature.slug);
+          const label = pickLocalized(feature.label, locale, feature.label.en);
+          return (
+            <li key={feature.id}>
+              {mode === "link" ? (
+                <Link
+                  href={buildHref(feature.slug)}
+                  aria-current={isActive ? "page" : undefined}
+                  className="hover:underline underline-offset-4 decoration-1"
+                >
+                  {label}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => toggle(feature.slug)}
+                  className="cursor-pointer hover:underline underline-offset-4 decoration-1"
+                >
+                  {label}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+export function FilterList(props: FilterListProps) {
+  return (
+    <Suspense
+      fallback={
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+          {props.features.map((feature) => (
+            <li key={feature.id}>
+              <span>
+                {pickLocalized(feature.label, props.locale, feature.label.en)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      }
+    >
+      <FilterListInner {...props} />
+    </Suspense>
+  );
+}

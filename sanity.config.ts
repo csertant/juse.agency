@@ -1,0 +1,31 @@
+import { defineConfig } from "sanity";
+import { structureTool } from "sanity/structure";
+import { internationalizedArray } from "sanity-plugin-internationalized-array";
+import { schemaTypes } from "./src/sanity/schemaTypes";
+import { structure } from "./src/sanity/structure";
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "placeholder";
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+
+export default defineConfig({
+  name: "juse-agency",
+  title: "juse.agency studio",
+  basePath: "/studio",
+  projectId,
+  dataset,
+  plugins: [
+    structureTool({ structure }),
+    internationalizedArray({
+      languages: [
+        { id: "en", title: "English" },
+        { id: "fr", title: "Français" },
+        { id: "hu", title: "Magyar" },
+      ],
+      defaultLanguages: ["en"],
+      fieldTypes: ["string", "text"],
+    }),
+  ],
+  schema: {
+    types: schemaTypes,
+  },
+});

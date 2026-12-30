@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" fill="#efe8e4"/>
+  <rect x="126" y="154" width="648" height="792" fill="#6e2c1b" fill-opacity="0.22"/>
+  
+  <line x1="0" y1="0" x2="900" y2="1100" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/><line x1="900" y1="0" x2="0" y2="1100" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="450" y="550" text-anchor="middle" dominant-baseline="middle" fill="#111111" font-family="monospace" font-size="22" letter-spacing="2">AI — WEDDING SHOES</text>
+  <text x="450" y="584" text-anchor="middle" dominant-baseline="middle" fill="#111111" fill-opacity="0.55" font-family="monospace" font-size="14">900x1100 placeholder</text>
+</svg>

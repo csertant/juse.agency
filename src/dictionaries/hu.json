@@ -1,0 +1,63 @@
+{
+  "site": {
+    "description": "juse.agency — kreatív ügynökség."
+  },
+  "nav": {
+    "work": "munkák",
+    "catalog": "katalógus",
+    "contact": "kapcsolat",
+    "about": "rólunk",
+    "menu": "menü",
+    "close": "bezár",
+    "home": "juse.agency főoldal"
+  },
+  "switches": {
+    "day": "nappal",
+    "night": "éjszaka",
+    "themeGroup": "színtéma",
+    "currencyGroup": "pénznem",
+    "languageGroup": "nyelv"
+  },
+  "actions": {
+    "copyEmail": "e-mail cím másolása",
+    "copied": "másolva",
+    "copyright": "copyright",
+    "loading": "betöltés",
+    "openDetails": "részletek mutatása",
+    "prevMedia": "előző kép",
+    "nextMedia": "következő kép",
+    "firstMedia": "vissza az első képhez"
+  },
+  "catalog": {
+    "filters": "szűrők",
+    "clearFilters": "mind",
+    "noMatches": "nincs a szűrőknek megfelelő tétel.",
+    "rent": "bérlés",
+    "inquire": "érdeklődés e-mailben",
+    "inquirySubject": "Érdeklődés: {code} — {title}",
+    "inquiryBody": "Kedves juse.agency,\n\nSzeretnék érdeklődni a következő bérelhető tételről: {code} ({title}).\nLink: {url}\n\nTervezett időpont:\nMennyiség:\nMegjegyzés:\n",
+    "units": {
+      "h": "ó",
+      "day": "nap",
+      "pcs": "db"
+    }
+  },
+  "about": {
+    "designedBy": "tervezte és\nfejlesztette"
+  },
+  "contact": {
+    "instagramLabel": "Instagram",
+    "emailLabel": "E-mail"
+  },
+  "copyright": {
+    "title": "copyright"
+  },
+  "errors": {
+    "notFoundTitle": "az oldal nem található",
+    "notFoundBody": "a keresett oldal nem található.",
+    "backHome": "vissza a főoldalra",
+    "errorTitle": "hiba történt",
+    "errorBody": "váratlan hiba történt.",
+    "retry": "újrapróbálás"
+  }
+}
