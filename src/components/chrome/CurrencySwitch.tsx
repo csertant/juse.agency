@@ -44,7 +44,7 @@ export function CurrencySwitch({ groupLabel }: CurrencySwitchProps) {
         onClick={() => selectCurrency("huf")}
         className="cursor-pointer hover:underline underline-offset-4 decoration-1"
       >
-        HUF
+        huf
       </button>
       <span aria-hidden="true">.</span>
       <button
@@ -53,7 +53,7 @@ export function CurrencySwitch({ groupLabel }: CurrencySwitchProps) {
         onClick={() => selectCurrency("eur")}
         className="cursor-pointer hover:underline underline-offset-4 decoration-1"
       >
-        EUR
+        eur
       </button>
     </div>
   );
