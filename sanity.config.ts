@@ -3,6 +3,7 @@ import { structureTool } from "sanity/structure";
 import { internationalizedArray } from "sanity-plugin-internationalized-array";
 import { schemaTypes } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
+import { RequiredField } from "./src/sanity/components/RequiredField";
 import { StudioLayoutWithUploadGuard } from "./src/sanity/components/StudioLayoutWithUploadGuard";
 import { withImageSizeLimit } from "./src/sanity/lib/imageUploadLimit";
 
@@ -36,6 +37,9 @@ export default defineConfig({
     },
   },
   form: {
+    components: {
+      field: RequiredField,
+    },
     image: {
       assetSources: (prev) => withImageSizeLimit(prev),
     },

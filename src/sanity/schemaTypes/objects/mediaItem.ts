@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { AlwaysRequiredField } from "../../components/RequiredField";
 import {
   imageUploadDescription,
   validateImageMaxSize,
@@ -29,6 +30,7 @@ export const mediaItem = defineType({
       title: "Image",
       type: "image",
       description: imageUploadDescription,
+      components: { field: AlwaysRequiredField },
       options: { hotspot: true },
       hidden: ({ parent }) => parent?.kind !== "image",
       validation: (Rule) =>

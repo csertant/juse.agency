@@ -12,11 +12,6 @@ export const aboutPage = defineType({
       initialValue: "juse. agency",
     }),
     defineField({
-      name: "media",
-      title: "Hero image",
-      type: "mediaItem",
-    }),
-    defineField({
       name: "body",
       title: "About text (en / fr / hu)",
       type: "internationalizedArrayText",
