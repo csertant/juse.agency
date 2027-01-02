@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getAbout, getSettings } from "@/lib/content";
 import { getCurrentLocale, getDictionary, hasLocale, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
@@ -34,75 +33,69 @@ export default async function AboutPage() {
   ]);
 
   const body = pickLocalized(about.body, lang, about.body.en);
-  const alt = pickLocalized(about.media.alt, lang, about.media.alt.en);
-  const isSvg = about.media.src.toLowerCase().endsWith(".svg");
 
   return (
     <SiteShell locale={lang}>
-      <div className="h-full overflow-y-auto no-scrollbar md:overflow-hidden md:pt-[15dvh] pb-16 md:pb-0">
-        {/* Single outer bordered box flush to the right viewport edge (matches Figma) */}
-        <div className="border-t border-l border-b border-r md:border-r-0 border-line md:h-[64.7dvh] flex flex-col justify-between bg-paper">
-          {/* Borderless hero image in top-left corner with open space to its right */}
-          <div className="relative w-full md:w-[51.5%] aspect-1200/820 md:aspect-auto md:h-[62.5%] bg-paper overflow-hidden shrink-0">
-            <Image
-              src={about.media.src}
-              alt={alt}
-              fill
-              preload
-              unoptimized={isSvg}
-              sizes="(max-width: 768px) 95vw, 35vw"
-              className="object-cover"
-            />
-          </div>
+      <div className="relative h-full md:mt-[15dvh] md:h-[85dvh] w-full overflow-y-auto no-scrollbar">
+        <div className="min-h-full flex flex-col px-1 pb-20 md:pb-0 md:pl-4 md:pr-6">
+          <div className="md:min-h-[64.7dvh] grid grid-cols-1 md:grid-cols-8 md:grid-rows-[auto_1fr] gap-y-8 md:gap-y-0 md:gap-x-8">
+            <h1
+              translate="no"
+              className="md:col-start-1 md:col-span-4 md:row-start-1 shrink-0 text-base font-normal leading-snug"
+            >
+              {settings.brandName}
+            </h1>
 
-          {/* Lower details band inside the same outer border (no divider line above it) */}
-          <div className="p-4 md:px-4 md:pt-4 md:pb-4 grid grid-cols-1 md:grid-cols-8 gap-y-6 md:gap-x-6 items-start flex-1 min-h-0">
-            <div className="md:col-span-4 flex flex-col justify-between h-full gap-6">
-              <h1 className="text-base font-normal leading-snug">
-                {about.title}
-              </h1>
-              <div className="text-sm leading-snug">
-                <p className="mb-1" aria-hidden="true">
-                  &amp;
-                </p>
-                <dl className="grid grid-cols-[minmax(8.5rem,auto)_1fr] gap-x-8 gap-y-2.5">
-                  {about.memberGroups.map((group) => (
-                    <div key={group.id} className="contents">
-                      <dt className="text-ink">
-                        {pickLocalized(group.label, lang, group.label.en)}
-                      </dt>
-                      <dd className="text-ink">
-                        {group.names.map((name) => (
-                          <span key={name} className="block">
-                            {name}
-                          </span>
-                        ))}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-
-            <div className="md:col-span-4 flex flex-col gap-3 text-xs leading-relaxed md:pr-4">
+            <div className="md:col-start-5 md:col-span-4 md:row-start-1 md:row-span-2 flex flex-col gap-5 md:pt-0.5 text-xs md:text-sm leading-relaxed">
               {body.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* Colophon below the outer box, aligned to the same two-column grid */}
-        <div className="mt-5 px-4 grid grid-cols-[minmax(8.5rem,auto)_1fr] gap-x-8 text-sm leading-snug">
-          <span className="whitespace-pre-line">{dict.about.designedBy}</span>
-          <a
-            href={settings.colophonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-end link-underline w-fit"
-          >
-            {settings.colophonName}
-          </a>
+            <div className="md:col-start-1 md:col-span-4 md:row-start-2 md:mt-6 flex flex-col justify-end">
+              {about.memberGroups.length > 0 ? (
+                <div className="md:sticky md:bottom-[20.3dvh] text-sm leading-snug">
+                  <p className="mb-3 inline-block" aria-hidden="true">
+                    &amp;
+                  </p>
+                  <dl className="grid grid-cols-[minmax(8.5rem,auto)_1fr] gap-x-6 lg:gap-x-8 gap-y-2.5">
+                    {about.memberGroups.map((group) => (
+                      <div key={group.id} className="contents">
+                        <dt className="text-ink">
+                          {pickLocalized(group.label, lang, group.label.en)}
+                        </dt>
+                        <dd className="text-ink wrap-break-word">
+                          {group.names.map((name) => (
+                            <span key={name} className="block">
+                              {name}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          <footer className="mt-10 md:mt-0 md:min-h-[20.3dvh] md:pt-5 md:pb-6 grid grid-cols-1 md:grid-cols-8 md:gap-x-8">
+            <div className="md:col-span-4">
+              <div className="grid grid-cols-[minmax(8.5rem,auto)_1fr] gap-x-6 lg:gap-x-8 text-sm leading-snug">
+                <span className="whitespace-pre-line">
+                  {dict.about.designedBy}
+                </span>
+                <a
+                  href={settings.colophonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-end link-underline w-fit"
+                >
+                  {settings.colophonName}
+                </a>
+              </div>
+            </div>
+          </footer>
         </div>
       </div>
     </SiteShell>

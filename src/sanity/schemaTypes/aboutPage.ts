@@ -10,13 +10,11 @@ export const aboutPage = defineType({
       title: "Heading",
       type: "string",
       initialValue: "juse. agency",
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "media",
       title: "Hero image",
       type: "mediaItem",
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "body",
