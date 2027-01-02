@@ -39,6 +39,7 @@
     "noItems": "nem találhatók tételek.",
     "noMatches": "nincs a szűrőknek megfelelő tétel.",
     "notFound": "a kiválasztott tétel nem található.",
+    "rent": "bérlés",
     "units": {
       "h": "ó",
       "day": "nap",

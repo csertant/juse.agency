@@ -39,6 +39,7 @@
     "noItems": "aucun article trouvé.",
     "noMatches": "aucun article ne correspond aux filtres sélectionnés.",
     "notFound": "l'article sélectionné est introuvable.",
+    "rent": "location",
     "units": {
       "h": "h",
       "day": "jour",

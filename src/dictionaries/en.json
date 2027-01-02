@@ -39,6 +39,7 @@
     "noItems": "no catalog items found.",
     "noMatches": "no items match the selected filters.",
     "notFound": "selected item not found.",
+    "rent": "rent",
     "units": {
       "h": "h",
       "day": "day",
