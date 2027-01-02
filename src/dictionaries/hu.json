@@ -1,0 +1,66 @@
+{
+  "site": {
+    "description": "juse.agency — kreatív ügynökség."
+  },
+  "nav": {
+    "work": "munkák",
+    "catalog": "katalógus",
+    "contact": "kapcsolat",
+    "about": "rólunk",
+    "menu": "menü",
+    "close": "bezár",
+    "home": "juse.agency főoldal"
+  },
+  "switches": {
+    "day": "nappal",
+    "night": "éjszaka",
+    "themeGroup": "színtéma",
+    "currencyGroup": "pénznem",
+    "languageGroup": "nyelv"
+  },
+  "actions": {
+    "copyEmail": "e-mail cím másolása",
+    "copied": "másolva",
+    "copyright": "copyright",
+    "loading": "betöltés",
+    "openDetails": "részletek mutatása",
+    "prevMedia": "előző kép",
+    "nextMedia": "következő kép",
+    "firstMedia": "vissza az első képhez"
+  },
+  "work": {
+    "noWorks": "nem találhatók munkák.",
+    "notFound": "a kiválasztott munka nem található."
+  },
+  "catalog": {
+    "filters": "szűrők",
+    "clearFilters": "mind",
+    "noFilters": "nem találhatók szűrők.",
+    "noItems": "nem találhatók tételek.",
+    "noMatches": "nincs a szűrőknek megfelelő tétel.",
+    "notFound": "a kiválasztott tétel nem található.",
+    "units": {
+      "h": "ó",
+      "day": "nap",
+      "pcs": "db"
+    }
+  },
+  "about": {
+    "designedBy": "tervezte és\nfejlesztette"
+  },
+  "contact": {
+    "instagramLabel": "Instagram",
+    "emailLabel": "E-mail"
+  },
+  "copyright": {
+    "title": "copyright"
+  },
+  "errors": {
+    "notFoundTitle": "404 - nem található",
+    "notFoundBody": "a keresett oldal nem létezik — előfordulhat, hogy elköltözött, törlődött, vagy elírás történt a címben.",
+    "backHome": "vissza a főoldalra",
+    "errorTitle": "hiba történt",
+    "errorBody": "váratlan hiba történt.",
+    "retry": "újrapróbálás"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "site": {
+    "description": "juse.agency — agence créative."
+  },
+  "nav": {
+    "work": "projets",
+    "catalog": "catalogue",
+    "contact": "contact",
+    "about": "à propos",
+    "menu": "menu",
+    "close": "fermer",
+    "home": "juse.agency accueil"
+  },
+  "switches": {
+    "day": "jour",
+    "night": "nuit",
+    "themeGroup": "thème de couleur",
+    "currencyGroup": "devise",
+    "languageGroup": "langue"
+  },
+  "actions": {
+    "copyEmail": "copier l'adresse e-mail",
+    "copied": "copié",
+    "copyright": "copyright",
+    "loading": "chargement",
+    "openDetails": "afficher les détails",
+    "prevMedia": "média précédent",
+    "nextMedia": "média suivant",
+    "firstMedia": "revenir au premier média"
+  },
+  "work": {
+    "noWorks": "aucun projet trouvé.",
+    "notFound": "le projet sélectionné est introuvable."
+  },
+  "catalog": {
+    "filters": "filtres",
+    "clearFilters": "tout",
+    "noFilters": "aucun filtre trouvé.",
+    "noItems": "aucun article trouvé.",
+    "noMatches": "aucun article ne correspond aux filtres sélectionnés.",
+    "notFound": "l'article sélectionné est introuvable.",
+    "units": {
+      "h": "h",
+      "day": "jour",
+      "pcs": "pcs"
+    }
+  },
+  "about": {
+    "designedBy": "conçu et\ndéveloppé par"
+  },
+  "contact": {
+    "instagramLabel": "Instagram",
+    "emailLabel": "E-mail"
+  },
+  "copyright": {
+    "title": "copyright"
+  },
+  "errors": {
+    "notFoundTitle": "404 - introuvable",
+    "notFoundBody": "la page que vous recherchez n'existe pas — elle a peut-être été déplacée, supprimée, ou l'adresse comporte une erreur.",
+    "backHome": "retour à l'accueil",
+    "errorTitle": "une erreur est survenue",
+    "errorBody": "une erreur inattendue s'est produite.",
+    "retry": "réessayer"
+  }
+}

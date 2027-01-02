@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <rect width="1200" height="820" fill="#eee6e0"/>
+  <rect x="168" y="115" width="864" height="590" fill="#6e2c1b" fill-opacity="0.22"/>
+  
+  <line x1="0" y1="0" x2="1200" y2="820" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/><line x1="1200" y1="0" x2="0" y2="820" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="600" y="410" text-anchor="middle" dominant-baseline="middle" fill="#111111" font-family="monospace" font-size="22" letter-spacing="2">JUSE.AGENCY STUDIO</text>
+  <text x="600" y="444" text-anchor="middle" dominant-baseline="middle" fill="#111111" fill-opacity="0.55" font-family="monospace" font-size="14">1200x820 placeholder</text>
+</svg>

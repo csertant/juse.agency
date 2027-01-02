@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <rect width="1000" height="1000" fill="#f0efe9"/>
+  <rect x="140" y="140" width="720" height="720" fill="#333333" fill-opacity="0.22"/>
+  
+  <line x1="0" y1="0" x2="1000" y2="1000" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/><line x1="1000" y1="0" x2="0" y2="1000" stroke="#111111" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="500" y="500" text-anchor="middle" dominant-baseline="middle" fill="#111111" font-family="monospace" font-size="22" letter-spacing="2">ABLOH HOMMAGE</text>
+  <text x="500" y="534" text-anchor="middle" dominant-baseline="middle" fill="#111111" fill-opacity="0.55" font-family="monospace" font-size="14">1000x1000 placeholder</text>
+</svg>

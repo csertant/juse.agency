@@ -1,0 +1,66 @@
+{
+  "site": {
+    "description": "juse.agency — creative agency."
+  },
+  "nav": {
+    "work": "work",
+    "catalog": "catalog",
+    "contact": "contact",
+    "about": "about",
+    "menu": "menu",
+    "close": "close",
+    "home": "juse.agency home"
+  },
+  "switches": {
+    "day": "day",
+    "night": "night",
+    "themeGroup": "color theme",
+    "currencyGroup": "currency",
+    "languageGroup": "language"
+  },
+  "actions": {
+    "copyEmail": "copy email address",
+    "copied": "copied",
+    "copyright": "copyright",
+    "loading": "loading",
+    "openDetails": "show details",
+    "prevMedia": "previous media",
+    "nextMedia": "next media",
+    "firstMedia": "back to first media"
+  },
+  "work": {
+    "noWorks": "no works found.",
+    "notFound": "selected work not found."
+  },
+  "catalog": {
+    "filters": "filters",
+    "clearFilters": "all",
+    "noFilters": "no filters found.",
+    "noItems": "no catalog items found.",
+    "noMatches": "no items match the selected filters.",
+    "notFound": "selected item not found.",
+    "units": {
+      "h": "h",
+      "day": "day",
+      "pcs": "pcs"
+    }
+  },
+  "about": {
+    "designedBy": "designed and\ndeveloped by"
+  },
+  "contact": {
+    "instagramLabel": "Instagram",
+    "emailLabel": "Email"
+  },
+  "copyright": {
+    "title": "copyright"
+  },
+  "errors": {
+    "notFoundTitle": "404 - not found",
+    "notFoundBody": "the page you are looking for does not exist — it may have been moved, removed, or the address may have been mistyped.",
+    "backHome": "back to home",
+    "errorTitle": "something went wrong",
+    "errorBody": "an unexpected error occurred.",
+    "retry": "try again"
+  }
+}
