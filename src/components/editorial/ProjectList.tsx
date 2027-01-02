@@ -17,7 +17,7 @@ function ProjectListInner({ projects, locale }: ProjectListProps) {
   const pathname = usePathname() || "";
 
   return (
-    <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+    <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-base leading-snug">
       {projects.map((project) => {
         const href = `/${locale}/work/${project.slug}`;
         const isActive = pathname === href;
@@ -45,14 +45,14 @@ export function ProjectList({
   emptyLabel,
 }: ProjectListProps) {
   if (projects.length === 0) {
-    return <p className="text-sm leading-snug text-ink">{emptyLabel}</p>;
+    return <p className="text-base leading-snug text-ink">{emptyLabel}</p>;
   }
 
   return (
     <nav aria-label={ariaLabel}>
       <Suspense
         fallback={
-          <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+          <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-base leading-snug">
             {projects.map((project) => {
               const title = pickLocalized(
                 project.title,

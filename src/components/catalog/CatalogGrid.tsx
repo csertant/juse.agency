@@ -40,7 +40,7 @@ function CatalogGridInner({
       );
 
   if (visible.length === 0) {
-    return <p className="text-sm leading-snug text-ink">{noMatchesLabel}</p>;
+    return <p className="text-base leading-snug text-ink">{noMatchesLabel}</p>;
   }
 
   return (
@@ -87,7 +87,7 @@ function CatalogGridInner({
 
 export function CatalogGrid(props: CatalogGridProps) {
   if (props.items.length === 0) {
-    return <p className="text-sm leading-snug text-ink">{props.noItemsLabel}</p>;
+    return <p className="text-base leading-snug text-ink">{props.noItemsLabel}</p>;
   }
 
   return (

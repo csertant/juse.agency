@@ -31,7 +31,7 @@ function MainNavInner({ locale, workHref, labels, onNavigate }: MainNavProps) {
   const pathname = usePathname() || "";
 
   return (
-    <ul className="flex flex-col gap-0.5 text-sm leading-snug">
+    <ul className="flex flex-col gap-0.5 text-base leading-snug">
       {ITEMS.map((item) => {
         const matchPrefix = `/${locale}/${item}`;
         const href = resolveHref(locale, item, workHref);
@@ -64,7 +64,7 @@ export function MainNav({
     <nav aria-label="Primary">
       <Suspense
         fallback={
-          <ul className="flex flex-col gap-0.5 text-sm leading-snug">
+          <ul className="flex flex-col gap-0.5 text-base leading-snug">
             {ITEMS.map((item) => (
               <li key={item}>
                 <Link

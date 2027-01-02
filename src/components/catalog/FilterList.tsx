@@ -48,7 +48,7 @@ function FilterListInner({
 
   return (
     <nav aria-label={ariaLabel}>
-      <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+      <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-base leading-snug">
         {features.map((feature) => {
           const isActive = selected.includes(feature.slug);
           const label = pickLocalized(feature.label, locale, feature.label.en);
@@ -82,13 +82,13 @@ function FilterListInner({
 
 export function FilterList(props: FilterListProps) {
   if (props.features.length === 0) {
-    return <p className="text-sm leading-snug text-ink">{props.emptyLabel}</p>;
+    return <p className="text-base leading-snug text-ink">{props.emptyLabel}</p>;
   }
 
   return (
     <Suspense
       fallback={
-        <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
+        <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-base leading-snug">
           {props.features.map((feature) => (
             <li key={feature.id}>
               <span className="block">
