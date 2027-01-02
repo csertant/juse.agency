@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { galleryUploadDescription } from "../lib/imageUploadLimit";
 
 export const project = defineType({
   name: "project",
@@ -35,6 +36,7 @@ export const project = defineType({
       name: "gallery",
       title: "Gallery",
       type: "array",
+      description: galleryUploadDescription,
       of: [{ type: "mediaItem" }],
       validation: (Rule) => Rule.required().min(1),
     }),

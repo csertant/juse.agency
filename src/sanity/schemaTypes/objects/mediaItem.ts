@@ -1,4 +1,8 @@
 import { defineField, defineType } from "sanity";
+import {
+  imageUploadDescription,
+  validateImageMaxSize,
+} from "../../lib/imageUploadLimit";
 
 export const mediaItem = defineType({
   name: "mediaItem",
@@ -24,15 +28,19 @@ export const mediaItem = defineType({
       name: "image",
       title: "Image",
       type: "image",
+      description: imageUploadDescription,
       options: { hotspot: true },
       hidden: ({ parent }) => parent?.kind !== "image",
       validation: (Rule) =>
-        Rule.custom((value, context) => {
+        Rule.custom(async (value, context) => {
           const parent = context.parent as { kind?: string } | undefined;
-          if (parent?.kind === "image" && !value) {
+          if (parent?.kind !== "image") {
+            return true;
+          }
+          if (!value?.asset?._ref) {
             return "Please upload an image.";
           }
-          return true;
+          return validateImageMaxSize(value, context);
         }),
     }),
     defineField({
@@ -53,8 +61,17 @@ export const mediaItem = defineType({
       name: "poster",
       title: "Poster image (optional)",
       type: "image",
+      description: imageUploadDescription,
       options: { hotspot: true },
       hidden: ({ parent }) => parent?.kind === "image",
+      validation: (Rule) =>
+        Rule.custom(async (value, context) => {
+          const parent = context.parent as { kind?: string } | undefined;
+          if (parent?.kind === "image") {
+            return true;
+          }
+          return validateImageMaxSize(value, context);
+        }),
     }),
     defineField({
       name: "aspectRatio",

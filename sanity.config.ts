@@ -3,6 +3,8 @@ import { structureTool } from "sanity/structure";
 import { internationalizedArray } from "sanity-plugin-internationalized-array";
 import { schemaTypes } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
+import { StudioLayoutWithUploadGuard } from "./src/sanity/components/StudioLayoutWithUploadGuard";
+import { withImageSizeLimit } from "./src/sanity/lib/imageUploadLimit";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "placeholder";
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -27,5 +29,15 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+  },
+  studio: {
+    components: {
+      layout: StudioLayoutWithUploadGuard,
+    },
+  },
+  form: {
+    image: {
+      assetSources: (prev) => withImageSizeLimit(prev),
+    },
   },
 });
