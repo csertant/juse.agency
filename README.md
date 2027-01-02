@@ -1,4 +1,11 @@
+<p align="center">
+	<img src="src/app/favicon.ico" alt="fáma logo" width="100" />
+</p>
+
 # juse.agency
+
+![GitHub Release](https://img.shields.io/github/v/release/csertant/juse.agency)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 Creative agency website built with **Next.js 16**, **Tailwind CSS v4**, **Sanity**, and **pnpm**.
 
