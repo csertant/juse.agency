@@ -58,7 +58,7 @@ export async function SiteShell({
       </div>
 
       {hideSidebarNav ? null : (
-        <div className="hidden md:block fixed left-[1.6vw] top-[15.8dvh] z-20">
+        <div className="hidden md:block fixed left-[1.6vw] top-[15dvh] z-20">
           <MainNav locale={locale} workHref={workHref} labels={dict.nav} />
         </div>
       )}
@@ -85,7 +85,7 @@ export async function SiteShell({
 
       {/* Secondary right-aligned list/filter column (internally scrollable only) */}
       {secondary ? (
-        <aside className="shrink-0 px-4 pb-3 overflow-x-auto no-scrollbar md:overflow-x-visible md:px-0 md:pb-0 md:fixed md:right-[68.8vw] md:top-[15.8dvh] md:w-[15vw] md:max-h-[64dvh] md:overflow-y-auto md:no-scrollbar md:text-right z-20">
+        <aside className="shrink-0 px-4 pb-3 overflow-x-auto no-scrollbar md:overflow-x-visible md:px-0 md:pb-2 md:fixed md:right-[68.8vw] md:top-[15dvh] md:w-[15vw] md:max-h-[64.7dvh] md:overflow-y-auto md:no-scrollbar md:text-right z-20">
           {secondary}
         </aside>
       ) : null}

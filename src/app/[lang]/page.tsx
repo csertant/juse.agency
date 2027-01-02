@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getFeaturedProject } from "@/lib/content";
 import { getCurrentLocale, getDictionary, pickLocalized } from "@/lib/i18n";
 import { SiteShell } from "@/components/chrome/SiteShell";
+import { EditorialEmptyState } from "@/components/editorial/EditorialEmptyState";
 import {
   GalleryControls,
   GalleryRoot,
@@ -18,7 +18,13 @@ export default async function HomePage() {
     getFeaturedProject(),
   ]);
 
-  if (!project) notFound();
+  if (!project) {
+    return (
+      <SiteShell locale={lang}>
+        <EditorialEmptyState message={dict.work.noWorks} />
+      </SiteShell>
+    );
+  }
 
   const title = pickLocalized(project.title, lang, project.title.en);
 

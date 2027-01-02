@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getCatalog, getCatalogItem, getFeatures } from "@/lib/content";
 import {
@@ -19,13 +18,19 @@ import {
   GalleryTrack,
 } from "@/components/editorial/Gallery";
 import { DetailsSheet } from "@/components/editorial/DetailsSheet";
+import { EditorialEmptyState } from "@/components/editorial/EditorialEmptyState";
 import { EditorialGalleryFallback } from "@/components/editorial/EditorialGalleryFallback";
 import { KeyValueList } from "@/components/ui/KeyValueList";
 import { Price } from "@/components/ui/Price";
 import type { PriceUnit } from "@/lib/content/types";
 
+const EMPTY_SLUG_PLACEHOLDER = "__empty__";
+
 export async function generateStaticParams() {
   const items = await getCatalog();
+  if (items.length === 0) {
+    return LOCALES.map((lang) => ({ lang, slug: EMPTY_SLUG_PLACEHOLDER }));
+  }
   return LOCALES.flatMap((lang) =>
     items.map((item) => ({ lang, slug: item.slug }))
   );
@@ -37,8 +42,14 @@ export async function generateMetadata({
   "use cache";
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const item = await getCatalogItem(slug);
-  if (!item) return {};
+  const item =
+    slug === EMPTY_SLUG_PLACEHOLDER ? null : await getCatalogItem(slug);
+  if (!item) {
+    return {
+      title: (await getDictionary(lang)).nav.catalog,
+      robots: { index: false },
+    };
+  }
   const title = pickLocalized(item.title, lang, item.title.en);
 
   return {
@@ -60,6 +71,7 @@ async function CatalogItemContent({
   rentLabel,
   units,
   openDetailsLabel,
+  notFoundLabel,
   controlLabels,
 }: {
   params: PageProps<"/[lang]/catalog/[slug]">["params"];
@@ -67,6 +79,7 @@ async function CatalogItemContent({
   rentLabel: string;
   units: Record<PriceUnit, string>;
   openDetailsLabel: string;
+  notFoundLabel: string;
   controlLabels: {
     prev: string;
     first: string;
@@ -74,8 +87,11 @@ async function CatalogItemContent({
   };
 }) {
   const { slug } = await params;
-  const item = await getCatalogItem(slug);
-  if (!item) notFound();
+  const item =
+    slug === EMPTY_SLUG_PLACEHOLDER ? null : await getCatalogItem(slug);
+  if (!item) {
+    return <EditorialEmptyState message={notFoundLabel} />;
+  }
 
   const title = pickLocalized(item.title, locale, item.title.en);
   const description = pickLocalized(item.description, locale, item.description.en);
@@ -129,6 +145,7 @@ export default async function CatalogItemPage({
           features={features}
           locale={locale}
           ariaLabel={dict.catalog.filters}
+          emptyLabel={dict.catalog.noFilters}
           mode="link"
         />
       }
@@ -140,6 +157,7 @@ export default async function CatalogItemPage({
           rentLabel={dict.catalog.rent}
           units={dict.catalog.units}
           openDetailsLabel={dict.actions.openDetails}
+          notFoundLabel={dict.catalog.notFound}
           controlLabels={{
             prev: dict.actions.prevMedia,
             first: dict.actions.firstMedia,

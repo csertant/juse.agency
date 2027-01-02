@@ -43,7 +43,7 @@ function MainNavInner({ locale, workHref, labels, onNavigate }: MainNavProps) {
               href={href}
               aria-current={isActive ? "page" : undefined}
               onClick={onNavigate}
-              className="hover:underline underline-offset-4 decoration-1"
+              className="block hover:underline underline-offset-4 decoration-1"
             >
               {labels[item]}
             </Link>
@@ -70,7 +70,7 @@ export function MainNav({
                 <Link
                   href={resolveHref(locale, item, workHref)}
                   onClick={onNavigate}
-                  className="hover:underline underline-offset-4 decoration-1"
+                  className="block hover:underline underline-offset-4 decoration-1"
                 >
                   {labels[item]}
                 </Link>

@@ -12,6 +12,7 @@ interface CatalogGridProps {
   items: CatalogItem[];
   locale: Locale;
   units: Record<PriceUnit, string>;
+  noItemsLabel: string;
   noMatchesLabel: string;
 }
 
@@ -25,9 +26,9 @@ function CatalogGridInner({
   const raw = searchParams.get("f");
   const selected = raw
     ? raw
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean)
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
     : [];
 
   // AND filter logic: item must include every selected feature
@@ -35,11 +36,11 @@ function CatalogGridInner({
     selected.length === 0
       ? items
       : items.filter((item) =>
-          selected.every((slug) => item.features.includes(slug))
-        );
+        selected.every((slug) => item.features.includes(slug))
+      );
 
   if (visible.length === 0) {
-    return <div className="pt-2 text-sm text-ink">{noMatchesLabel}</div>;
+    return <p className="text-sm leading-snug text-ink">{noMatchesLabel}</p>;
   }
 
   return (
@@ -85,6 +86,10 @@ function CatalogGridInner({
 }
 
 export function CatalogGrid(props: CatalogGridProps) {
+  if (props.items.length === 0) {
+    return <p className="text-sm leading-snug text-ink">{props.noItemsLabel}</p>;
+  }
+
   return (
     <Suspense
       fallback={

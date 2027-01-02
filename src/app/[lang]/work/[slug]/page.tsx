@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getProject, getProjects } from "@/lib/content";
 import {
@@ -19,11 +18,17 @@ import {
 } from "@/components/editorial/Gallery";
 import { ProjectList } from "@/components/editorial/ProjectList";
 import { DetailsSheet } from "@/components/editorial/DetailsSheet";
+import { EditorialEmptyState } from "@/components/editorial/EditorialEmptyState";
 import { EditorialGalleryFallback } from "@/components/editorial/EditorialGalleryFallback";
 import { KeyValueList } from "@/components/ui/KeyValueList";
 
+const EMPTY_SLUG_PLACEHOLDER = "__empty__";
+
 export async function generateStaticParams() {
   const projects = await getProjects();
+  if (projects.length === 0) {
+    return LOCALES.map((lang) => ({ lang, slug: EMPTY_SLUG_PLACEHOLDER }));
+  }
   return LOCALES.flatMap((lang) =>
     projects.map((p) => ({ lang, slug: p.slug }))
   );
@@ -35,8 +40,14 @@ export async function generateMetadata({
   "use cache";
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const project = await getProject(slug);
-  if (!project) return {};
+  const project =
+    slug === EMPTY_SLUG_PLACEHOLDER ? null : await getProject(slug);
+  if (!project) {
+    return {
+      title: (await getDictionary(lang)).nav.work,
+      robots: { index: false },
+    };
+  }
   const title = pickLocalized(project.title, lang, project.title.en);
   const desc = pickLocalized(project.description, lang, project.description.en)[0];
 
@@ -58,11 +69,13 @@ async function WorkProjectContent({
   params,
   locale,
   openDetailsLabel,
+  notFoundLabel,
   controlLabels,
 }: {
   params: PageProps<"/[lang]/work/[slug]">["params"];
   locale: Locale;
   openDetailsLabel: string;
+  notFoundLabel: string;
   controlLabels: {
     prev: string;
     first: string;
@@ -70,8 +83,11 @@ async function WorkProjectContent({
   };
 }) {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) notFound();
+  const project =
+    slug === EMPTY_SLUG_PLACEHOLDER ? null : await getProject(slug);
+  if (!project) {
+    return <EditorialEmptyState message={notFoundLabel} />;
+  }
 
   const title = pickLocalized(project.title, locale, project.title.en);
   const description = pickLocalized(
@@ -111,13 +127,21 @@ export default async function WorkProjectPage({
   return (
     <SiteShell
       locale={locale}
-      secondary={<ProjectList projects={projects} locale={locale} />}
+      secondary={
+        <ProjectList
+          projects={projects}
+          locale={locale}
+          ariaLabel={dict.nav.work}
+          emptyLabel={dict.work.noWorks}
+        />
+      }
     >
       <Suspense fallback={<EditorialGalleryFallback />}>
         <WorkProjectContent
           params={params}
           locale={locale}
           openDetailsLabel={dict.actions.openDetails}
+          notFoundLabel={dict.work.notFound}
           controlLabels={{
             prev: dict.actions.prevMedia,
             first: dict.actions.firstMedia,

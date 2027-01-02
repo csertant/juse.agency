@@ -28,10 +28,17 @@
     "nextMedia": "média suivant",
     "firstMedia": "revenir au premier média"
   },
+  "work": {
+    "noWorks": "aucun projet trouvé.",
+    "notFound": "le projet sélectionné est introuvable."
+  },
   "catalog": {
     "filters": "filtres",
     "clearFilters": "tout",
+    "noFilters": "aucun filtre trouvé.",
+    "noItems": "aucun article trouvé.",
     "noMatches": "aucun article ne correspond aux filtres sélectionnés.",
+    "notFound": "l'article sélectionné est introuvable.",
     "rent": "location",
     "inquire": "demander par e-mail",
     "inquirySubject": "Demande : {code} — {title}",

@@ -28,10 +28,17 @@
     "nextMedia": "következő kép",
     "firstMedia": "vissza az első képhez"
   },
+  "work": {
+    "noWorks": "nem találhatók munkák.",
+    "notFound": "a kiválasztott munka nem található."
+  },
   "catalog": {
     "filters": "szűrők",
     "clearFilters": "mind",
+    "noFilters": "nem találhatók szűrők.",
+    "noItems": "nem találhatók tételek.",
     "noMatches": "nincs a szűrőknek megfelelő tétel.",
+    "notFound": "a kiválasztott tétel nem található.",
     "rent": "bérlés",
     "inquire": "érdeklődés e-mailben",
     "inquirySubject": "Érdeklődés: {code} — {title}",

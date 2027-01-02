@@ -10,6 +10,7 @@ interface FilterListProps {
   features: Feature[];
   locale: Locale;
   ariaLabel: string;
+  emptyLabel: string;
   mode?: "toggle" | "link";
 }
 
@@ -57,7 +58,7 @@ function FilterListInner({
                 <Link
                   href={buildHref(feature.slug)}
                   aria-current={isActive ? "page" : undefined}
-                  className="hover:underline underline-offset-4 decoration-1"
+                  className="block hover:underline underline-offset-4 decoration-1"
                 >
                   {label}
                 </Link>
@@ -66,7 +67,7 @@ function FilterListInner({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => toggle(feature.slug)}
-                  className="cursor-pointer hover:underline underline-offset-4 decoration-1"
+                  className="block md:text-right cursor-pointer hover:underline underline-offset-4 decoration-1"
                 >
                   {label}
                 </button>
@@ -80,13 +81,17 @@ function FilterListInner({
 }
 
 export function FilterList(props: FilterListProps) {
+  if (props.features.length === 0) {
+    return <p className="text-sm leading-snug text-ink">{props.emptyLabel}</p>;
+  }
+
   return (
     <Suspense
       fallback={
         <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
           {props.features.map((feature) => (
             <li key={feature.id}>
-              <span>
+              <span className="block">
                 {pickLocalized(feature.label, props.locale, feature.label.en)}
               </span>
             </li>

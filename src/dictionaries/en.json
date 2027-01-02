@@ -28,10 +28,17 @@
     "nextMedia": "next media",
     "firstMedia": "back to first media"
   },
+  "work": {
+    "noWorks": "no works found.",
+    "notFound": "selected work not found."
+  },
   "catalog": {
     "filters": "filters",
     "clearFilters": "all",
+    "noFilters": "no filters found.",
+    "noItems": "no catalog items found.",
     "noMatches": "no items match the selected filters.",
+    "notFound": "selected item not found.",
     "rent": "rent",
     "inquire": "inquire by email",
     "inquirySubject": "Inquiry: {code} — {title}",

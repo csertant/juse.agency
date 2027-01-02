@@ -43,6 +43,7 @@ export default async function CatalogPage() {
           features={features}
           locale={lang}
           ariaLabel={dict.catalog.filters}
+          emptyLabel={dict.catalog.noFilters}
         />
       }
     >
@@ -51,6 +52,7 @@ export default async function CatalogPage() {
           items={items}
           locale={lang}
           units={dict.catalog.units}
+          noItemsLabel={dict.catalog.noItems}
           noMatchesLabel={dict.catalog.noMatches}
         />
       </div>

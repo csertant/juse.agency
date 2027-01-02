@@ -9,6 +9,8 @@ import { pickLocalized, type Locale } from "@/lib/i18n-shared";
 interface ProjectListProps {
   projects: Project[];
   locale: Locale;
+  ariaLabel: string;
+  emptyLabel: string;
 }
 
 function ProjectListInner({ projects, locale }: ProjectListProps) {
@@ -25,7 +27,7 @@ function ProjectListInner({ projects, locale }: ProjectListProps) {
             <Link
               href={href}
               aria-current={isActive ? "page" : undefined}
-              className="hover:underline underline-offset-4 decoration-1"
+              className="block hover:underline underline-offset-4 decoration-1"
             >
               {title}
             </Link>
@@ -36,9 +38,18 @@ function ProjectListInner({ projects, locale }: ProjectListProps) {
   );
 }
 
-export function ProjectList({ projects, locale }: ProjectListProps) {
+export function ProjectList({
+  projects,
+  locale,
+  ariaLabel,
+  emptyLabel,
+}: ProjectListProps) {
+  if (projects.length === 0) {
+    return <p className="text-sm leading-snug text-ink">{emptyLabel}</p>;
+  }
+
   return (
-    <nav aria-label="Projects">
+    <nav aria-label={ariaLabel}>
       <Suspense
         fallback={
           <ul className="flex whitespace-nowrap gap-x-4 md:whitespace-normal md:flex-col md:items-end md:gap-0.5 text-sm leading-snug">
@@ -52,7 +63,7 @@ export function ProjectList({ projects, locale }: ProjectListProps) {
                 <li key={project.id}>
                   <Link
                     href={`/${locale}/work/${project.slug}`}
-                    className="hover:underline underline-offset-4 decoration-1"
+                    className="block hover:underline underline-offset-4 decoration-1"
                   >
                     {title}
                   </Link>
@@ -62,7 +73,12 @@ export function ProjectList({ projects, locale }: ProjectListProps) {
           </ul>
         }
       >
-        <ProjectListInner projects={projects} locale={locale} />
+        <ProjectListInner
+          projects={projects}
+          locale={locale}
+          ariaLabel={ariaLabel}
+          emptyLabel={emptyLabel}
+        />
       </Suspense>
     </nav>
   );
