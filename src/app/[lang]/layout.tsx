@@ -1,23 +1,9 @@
 import type { Metadata } from "next";
-import { DotGothic16, Tiny5 } from "next/font/google";
+import { dotGothic, tiny5 } from "@/lib/fonts";
 import { getCurrentLocale, getDictionary, hasLocale, LOCALES } from "@/lib/i18n";
 import { ThemeScript } from "@/components/chrome/ThemeScript";
 import { Loader } from "@/components/chrome/Loader";
 import "../globals.css";
-
-const dotGothic = DotGothic16({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-dotgothic",
-  display: "swap",
-});
-
-const tiny5 = Tiny5({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-tiny5",
-  display: "swap",
-});
 
 export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));

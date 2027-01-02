@@ -39,10 +39,6 @@
     "noItems": "aucun article trouvé.",
     "noMatches": "aucun article ne correspond aux filtres sélectionnés.",
     "notFound": "l'article sélectionné est introuvable.",
-    "rent": "location",
-    "inquire": "demander par e-mail",
-    "inquirySubject": "Demande : {code} — {title}",
-    "inquiryBody": "Bonjour juse.agency,\n\nJe souhaite louer {code} ({title}).\nLien : {url}\n\nDates souhaitées :\nQuantité :\nNotes :\n",
     "units": {
       "h": "h",
       "day": "jour",
@@ -60,8 +56,8 @@
     "title": "copyright"
   },
   "errors": {
-    "notFoundTitle": "page introuvable",
-    "notFoundBody": "la page demandée est introuvable.",
+    "notFoundTitle": "404 - introuvable",
+    "notFoundBody": "la page que vous recherchez n'existe pas — elle a peut-être été déplacée, supprimée, ou l'adresse comporte une erreur.",
     "backHome": "retour à l'accueil",
     "errorTitle": "une erreur est survenue",
     "errorBody": "une erreur inattendue s'est produite.",

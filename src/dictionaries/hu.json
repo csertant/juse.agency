@@ -39,10 +39,6 @@
     "noItems": "nem találhatók tételek.",
     "noMatches": "nincs a szűrőknek megfelelő tétel.",
     "notFound": "a kiválasztott tétel nem található.",
-    "rent": "bérlés",
-    "inquire": "érdeklődés e-mailben",
-    "inquirySubject": "Érdeklődés: {code} — {title}",
-    "inquiryBody": "Kedves juse.agency,\n\nSzeretnék érdeklődni a következő bérelhető tételről: {code} ({title}).\nLink: {url}\n\nTervezett időpont:\nMennyiség:\nMegjegyzés:\n",
     "units": {
       "h": "ó",
       "day": "nap",
@@ -60,8 +56,8 @@
     "title": "copyright"
   },
   "errors": {
-    "notFoundTitle": "az oldal nem található",
-    "notFoundBody": "a keresett oldal nem található.",
+    "notFoundTitle": "404 - nem található",
+    "notFoundBody": "a keresett oldal nem létezik — előfordulhat, hogy elköltözött, törlődött, vagy elírás történt a címben.",
     "backHome": "vissza a főoldalra",
     "errorTitle": "hiba történt",
     "errorBody": "váratlan hiba történt.",

@@ -11,6 +11,10 @@ interface LocaleSwitchProps {
   onNavigate?: () => void;
 }
 
+function persistLocale(locale: Locale) {
+  document.cookie = `locale=${encodeURIComponent(locale)}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
 function swapLocale(pathname: string, target: Locale): string {
   const segments = pathname.split("/");
   if (
@@ -36,7 +40,10 @@ function LocaleSwitchInner({
           <Link
             href={swapLocale(pathname, loc)}
             aria-current={loc === currentLocale ? "page" : undefined}
-            onClick={onNavigate}
+            onClick={() => {
+              persistLocale(loc);
+              onNavigate?.();
+            }}
             className="hover:underline underline-offset-4 decoration-1"
           >
             {loc}
@@ -67,7 +74,10 @@ export function LocaleSwitch({
                 <Link
                   href={`/${loc}`}
                   aria-current={loc === currentLocale ? "page" : undefined}
-                  onClick={onNavigate}
+                  onClick={() => {
+                    persistLocale(loc);
+                    onNavigate?.();
+                  }}
                   className="hover:underline underline-offset-4 decoration-1"
                 >
                   {loc}
