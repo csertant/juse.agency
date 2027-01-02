@@ -39,7 +39,7 @@ export async function SiteShell({
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-paper text-ink flex flex-col md:block">
       {/* Mobile top bar */}
-      <header className="flex shrink-0 items-start justify-between px-4 pt-4 pb-3 md:hidden">
+      <header className="flex shrink-0 items-center justify-between p-4 md:hidden">
         <Brand locale={locale} label={dict.nav.home} />
         <MobileMenu
           locale={locale}
@@ -47,8 +47,6 @@ export async function SiteShell({
           showCurrencySwitch={showCurrencySwitch}
           navLabels={dict.nav}
           switchLabels={dict.switches}
-          copyrightHref={`/${locale}/legal/copyright`}
-          copyrightLabel={dict.actions.copyright}
         />
       </header>
 
@@ -85,7 +83,7 @@ export async function SiteShell({
 
       {/* Secondary right-aligned list/filter column (internally scrollable only) */}
       {secondary ? (
-        <aside className="shrink-0 px-4 pb-3 overflow-x-auto no-scrollbar md:overflow-x-visible md:px-0 md:pb-2 md:fixed md:right-[68.8vw] md:top-[15dvh] md:w-[15vw] md:max-h-[64.7dvh] md:overflow-y-auto md:no-scrollbar md:text-right z-20">
+        <aside className="shrink-0 px-4 pb-4 overflow-x-auto no-scrollbar md:overflow-x-visible md:px-0 md:pb-2 md:fixed md:right-[68.8vw] md:top-[15dvh] md:w-[15vw] md:max-h-[64.7dvh] md:overflow-y-auto md:no-scrollbar md:text-right z-20">
           {secondary}
         </aside>
       ) : null}
@@ -96,7 +94,7 @@ export async function SiteShell({
       </main>
 
       {/* Fixed bottom-right corner actions (© and @) */}
-      <div className="fixed bottom-[2.6dvh] right-[2.5vw] z-30">
+      <div className="fixed bottom-4 right-4 md:bottom-[2.6dvh] md:right-[2.5vw] z-30">
         <CornerActions
           locale={locale}
           email={settings.email}

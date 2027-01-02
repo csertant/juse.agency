@@ -30,7 +30,7 @@ export default async function HomePage() {
 
   return (
     <SiteShell locale={lang}>
-      <div className="h-full overflow-hidden md:pt-[15dvh]">
+      <div className="h-full overflow-hidden pb-12 md:pb-0 md:pt-[15dvh]">
         <GalleryRoot items={project.gallery} locale={lang} label={title}>
           <GalleryTrack />
           <GalleryControls

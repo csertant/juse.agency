@@ -78,7 +78,7 @@ function VideoSlide({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            el.play().catch(() => {});
+            el.play().catch(() => { });
           } else {
             el.pause();
           }
@@ -301,7 +301,7 @@ export function GalleryRoot({
         aria-label={label}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className={`focus-visible:outline-1 focus-visible:outline-line focus-visible:outline-offset-2 ${className}`}
+        className={`flex h-full flex-col md:block focus-visible:outline-1 focus-visible:outline-line focus-visible:outline-offset-2 ${className}`}
       >
         {children}
       </div>
@@ -318,79 +318,80 @@ export function GalleryTrack({ className = "" }: GalleryTrackProps) {
   const lastAspectRatio = items[items.length - 1]?.aspectRatio ?? 1;
 
   return (
-    <div
-      ref={trackRef}
-      style={{ "--last-aspect": lastAspectRatio } as React.CSSProperties}
-      className={`[--gallery-h:54dvh] md:[--gallery-h:64.7dvh] flex w-full overflow-x-auto snap-x snap-mandatory no-scrollbar h-(--gallery-h) ${className}`}
-    >
-      {items.map((item, idx) => {
-        const isActive = idx === activeIndex;
-        const alt = pickLocalized(item.alt, locale, item.alt.en);
-        const isSvg = item.src.toLowerCase().endsWith(".svg");
-
-        return (
-          <div
-            key={item.id}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${idx + 1} / ${items.length}`}
-            style={{ aspectRatio: `${item.aspectRatio}` }}
-            className="relative h-full shrink-0 snap-start border-t border-b border-l border-line bg-paper overflow-hidden max-w-[92%]"
-          >
-            <div
-              aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
-            >
-              {item.kind === "video" ? (
-                <VideoSlide item={item} alt={alt} isActive={isActive} />
-              ) : item.kind === "embed" ? (
-                isActive ? (
-                  <iframe
-                    src={getEmbedSrc(item.src)}
-                    title={alt}
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                ) : null
-              ) : (
-                <Image
-                  src={item.src}
-                  alt={alt}
-                  fill
-                  preload={idx === 0}
-                  loading={
-                    idx === 0
-                      ? undefined
-                      : Math.abs(idx - activeIndex) <= 2
-                        ? "eager"
-                        : "lazy"
-                  }
-                  unoptimized={isSvg}
-                  sizes="(max-width: 768px) 92vw, 60vw"
-                  placeholder={item.blurDataURL ? "blur" : "empty"}
-                  blurDataURL={item.blurDataURL}
-                  className="object-cover"
-                />
-              )}
-            </div>
-          </div>
-        );
-      })}
-
-      {/* Trailing empty outline frame extending flush to the right viewport edge */}
+    <div className="min-h-0 flex-1 w-full @container-size md:flex-none md:h-[64.7dvh] md:@container-normal">
       <div
-        aria-hidden="true"
-        style={{
-          minWidth:
-            items.length > 0
-              ? "calc(100% - min(92%, calc(var(--gallery-h) * var(--last-aspect))))"
-              : "100%",
-        }}
-        className="h-full flex-1 shrink-0 border-t border-b border-l border-line bg-paper"
-      />
+        ref={trackRef}
+        style={{ "--last-aspect": lastAspectRatio } as React.CSSProperties}
+        className={`[--gallery-h:100cqh] md:[--gallery-h:64.7dvh] flex h-full w-full overflow-x-auto snap-x snap-mandatory no-scrollbar ${className}`}
+      >
+        {items.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          const alt = pickLocalized(item.alt, locale, item.alt.en);
+          const isSvg = item.src.toLowerCase().endsWith(".svg");
+
+          return (
+            <div
+              key={item.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${idx + 1} / ${items.length}`}
+              style={{ aspectRatio: `${item.aspectRatio}` }}
+              className="relative h-full shrink-0 snap-start border-t border-b border-l border-line bg-paper overflow-hidden max-w-[92%]"
+            >
+              <div
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
+              >
+                {item.kind === "video" ? (
+                  <VideoSlide item={item} alt={alt} isActive={isActive} />
+                ) : item.kind === "embed" ? (
+                  isActive ? (
+                    <iframe
+                      src={getEmbedSrc(item.src)}
+                      title={alt}
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
+                  ) : null
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={alt}
+                    fill
+                    preload={idx === 0}
+                    loading={
+                      idx === 0
+                        ? undefined
+                        : Math.abs(idx - activeIndex) <= 2
+                          ? "eager"
+                          : "lazy"
+                    }
+                    unoptimized={isSvg}
+                    sizes="(max-width: 768px) 92vw, 60vw"
+                    placeholder={item.blurDataURL ? "blur" : "empty"}
+                    blurDataURL={item.blurDataURL}
+                    className="object-cover"
+                  />
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Trailing empty outline frame extending flush to the right viewport edge */}
+        <div
+          aria-hidden="true"
+          style={{
+            minWidth:
+              items.length > 0
+                ? "calc(100% - min(92%, calc(var(--gallery-h) * var(--last-aspect))))"
+                : "100%",
+          }}
+          className="h-full flex-1 shrink-0 border-t border-b border-l border-line bg-paper"
+        />
+      </div>
     </div>
   );
 }
@@ -413,7 +414,7 @@ export function GalleryControls({
 
   return (
     <div
-      className={`mt-4 pl-1 md:pl-3 flex items-center gap-7 text-base leading-none select-none ${className}`}
+      className={`mt-4 shrink-0 md:pl-3 flex items-center gap-7 text-base leading-none select-none ${className}`}
     >
       <button
         type="button"
@@ -455,7 +456,7 @@ interface GalleryTitleProps {
 
 export function GalleryTitle({ children, className = "" }: GalleryTitleProps) {
   return (
-    <div className={`mt-3 pl-1 md:pl-3 text-base leading-snug ${className}`}>
+    <div className={`mt-3 shrink-0 md:pl-3 text-base leading-snug ${className}`}>
       {children}
     </div>
   );

@@ -14,7 +14,7 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh flex-col items-start justify-center gap-4 bg-paper p-8 text-ink">
+    <div className="flex min-h-dvh flex-col items-start justify-center gap-4 bg-paper p-4 md:p-8 text-ink">
       <h1 className="text-base font-normal">something went wrong</h1>
       <p className="text-sm">an unexpected error occurred.</p>
       <button

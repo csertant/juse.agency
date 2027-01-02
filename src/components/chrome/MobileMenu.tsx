@@ -28,9 +28,10 @@ interface MobileMenuProps {
     currencyGroup: string;
     languageGroup: string;
   };
-  copyrightHref: string;
-  copyrightLabel: string;
 }
+
+const MENU_BUTTON_CLASS =
+  "inline-flex h-11 min-w-11 cursor-pointer items-center justify-end text-[2rem] leading-none text-ink hover:underline underline-offset-4 decoration-1";
 
 export function MobileMenu({
   locale,
@@ -38,8 +39,6 @@ export function MobileMenu({
   showCurrencySwitch,
   navLabels,
   switchLabels,
-  copyrightHref,
-  copyrightLabel,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
 
@@ -61,7 +60,7 @@ export function MobileMenu({
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-label={navLabels.menu}
-        className="md:hidden cursor-pointer px-1 py-1 text-base leading-none bg-paper text-ink hover:underline underline-offset-4 decoration-1"
+        className={`md:hidden bg-paper ${MENU_BUTTON_CLASS}`}
       >
         =
       </button>
@@ -71,9 +70,9 @@ export function MobileMenu({
           role="dialog"
           aria-modal="true"
           aria-label={navLabels.menu}
-          className="fixed inset-0 z-50 flex flex-col justify-between overscroll-contain bg-paper text-ink p-5 md:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overscroll-contain bg-paper text-ink p-4 md:hidden"
         >
-          <div className="flex items-start justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <Brand
               locale={locale}
               label={navLabels.home}
@@ -83,7 +82,7 @@ export function MobileMenu({
               type="button"
               onClick={() => setOpen(false)}
               aria-label={navLabels.close}
-              className="cursor-pointer px-1 py-1 text-base leading-none hover:underline underline-offset-4 decoration-1"
+              className={MENU_BUTTON_CLASS}
             >
               ×
             </button>
@@ -98,31 +97,22 @@ export function MobileMenu({
             />
           </div>
 
-          <div className="flex items-end justify-between gap-4 pt-4">
-            <div className="flex flex-col gap-0.5">
-              {showCurrencySwitch ? (
-                <CurrencySwitch groupLabel={switchLabels.currencyGroup} />
-              ) : null}
-              <ThemeSwitch
-                labels={{
-                  day: switchLabels.day,
-                  night: switchLabels.night,
-                  group: switchLabels.themeGroup,
-                }}
-              />
-              <LocaleSwitch
-                currentLocale={locale}
-                groupLabel={switchLabels.languageGroup}
-                onNavigate={() => setOpen(false)}
-              />
-            </div>
-            <a
-              href={copyrightHref}
-              onClick={() => setOpen(false)}
-              className="text-sm hover:underline underline-offset-4 decoration-1"
-            >
-              © {copyrightLabel}
-            </a>
+          <div className="flex flex-col gap-0.5 pt-4">
+            {showCurrencySwitch ? (
+              <CurrencySwitch groupLabel={switchLabels.currencyGroup} />
+            ) : null}
+            <ThemeSwitch
+              labels={{
+                day: switchLabels.day,
+                night: switchLabels.night,
+                group: switchLabels.themeGroup,
+              }}
+            />
+            <LocaleSwitch
+              currentLocale={locale}
+              groupLabel={switchLabels.languageGroup}
+              onNavigate={() => setOpen(false)}
+            />
           </div>
         </div>
       ) : null}

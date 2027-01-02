@@ -37,8 +37,8 @@ export default async function ContactPage() {
 
   return (
     <SiteShell locale={lang}>
-      <div className="flex h-full flex-col justify-end pb-14 md:pb-0 md:fixed md:left-[1.6vw] md:bottom-[5.5dvh] md:h-auto">
-        <div className="flex flex-col gap-1 text-[1.5rem] md:text-[2.1rem] leading-[1.25] tracking-tight">
+      <div className="flex h-full flex-col justify-end pb-12 md:pb-0 md:fixed md:left-[1.6vw] md:bottom-[5.5dvh] md:h-auto">
+        <div className="flex flex-col gap-1 text-[1.5rem] md:text-[2.1rem] leading-tight tracking-tight">
           <a
             href={settings.instagramUrl}
             target="_blank"

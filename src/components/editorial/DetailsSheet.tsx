@@ -58,14 +58,14 @@ export function DetailsSheet({
       className="relative h-full md:mt-[15dvh] md:h-[85dvh] w-full overflow-y-auto no-scrollbar"
     >
       {/* Stationary gallery: never scrolls vertically, simply gets covered by the details panel */}
-      <div className="sticky top-0 z-0 h-full w-full flex flex-col">
+      <div className="sticky top-0 z-0 h-full w-full flex flex-col pb-12 md:pb-0">
         {gallery}
       </div>
 
       {/* Sliding opaque details panel rising up over the gallery */}
-      <section className="relative z-10 -mt-14 bg-paper">
+      <section className="relative z-10 -mt-12 md:-mt-14 bg-paper">
         {/* Bottom-peeking `&` handle strip aligned with bottom-right © / @ */}
-        <div className="h-14 flex items-center pl-1 md:pl-3">
+        <div className="h-12 md:h-14 flex items-end pb-4 md:items-center md:pb-0 md:pl-3">
           <button
             type="button"
             onClick={openDetails}
@@ -80,7 +80,7 @@ export function DetailsSheet({
         </div>
 
         {/* Details body covering the stationary gallery */}
-        <div className="min-h-[85dvh] px-1 pb-[20.3dvh] md:pl-4 md:pr-6 grid grid-cols-1 md:grid-cols-8 gap-y-10 md:gap-x-8">
+        <div className="min-h-[85dvh] pb-16 md:pb-[20.3dvh] md:pl-4 md:pr-6 grid grid-cols-1 md:grid-cols-8 gap-y-10 md:gap-x-8">
           <div className="md:col-span-4 flex flex-col">
             <h1 className="shrink-0 text-base font-normal leading-snug">{title}</h1>
             <div className="mt-16 md:mt-6 flex-1 flex flex-col justify-end">

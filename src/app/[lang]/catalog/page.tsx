@@ -47,14 +47,16 @@ export default async function CatalogPage() {
         />
       }
     >
-      <div className="h-full overflow-y-auto no-scrollbar md:pt-[15dvh] pb-20 pr-0 md:pr-[14vw]">
-        <CatalogGrid
-          items={items}
-          locale={lang}
-          units={dict.catalog.units}
-          noItemsLabel={dict.catalog.noItems}
-          noMatchesLabel={dict.catalog.noMatches}
-        />
+      <div className="h-full pb-12 md:pb-0">
+        <div className="h-full overflow-y-auto no-scrollbar md:pt-[15dvh] pb-4 md:pb-20 pr-0 md:pr-[14vw]">
+          <CatalogGrid
+            items={items}
+            locale={lang}
+            units={dict.catalog.units}
+            noItemsLabel={dict.catalog.noItems}
+            noMatchesLabel={dict.catalog.noMatches}
+          />
+        </div>
       </div>
     </SiteShell>
   );
